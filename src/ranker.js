@@ -1,6 +1,6 @@
 // Box 4: score facts 0-10, drop repeats, keep the best.
 import { z } from 'zod';
-import { askJson } from './claude.js';
+import { askJson } from './llm.js';
 import { isDry, LIMITS } from './config.js';
 import { mockRank } from './mocks.js';
 

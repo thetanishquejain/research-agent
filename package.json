@@ -14,9 +14,11 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
+    "@google/genai": "^3.8.0",
     "docx": "^9.16.2",
     "express": "^5.3.0",
     "marked": "^18.4.1",
+    "openai": "^7.71.0",
     "zod": "^4.6.7"
   }
 }

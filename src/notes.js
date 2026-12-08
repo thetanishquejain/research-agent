@@ -1,6 +1,6 @@
 // Box 3c: pull out facts that answer one small question; every fact keeps its URL.
 import { z } from 'zod';
-import { askJson } from './claude.js';
+import { askJson } from './llm.js';
 import { isDry } from './config.js';
 import { mockNotes } from './mocks.js';
 

@@ -1,6 +1,6 @@
 // Box 2: break the big question into small ones.
 import { z } from 'zod';
-import { askJson } from './claude.js';
+import { askJson } from './llm.js';
 import { isDry } from './config.js';
 import { mockPlan } from './mocks.js';
 

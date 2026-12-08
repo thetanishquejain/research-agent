@@ -24,5 +24,5 @@ try {
   console.log('Files in reports/:', Object.values(files).join(', '));
 } catch (err) {
   console.error(`\nFailed: ${err.message}`);
-  process.exit(1);
+  process.exitCode = 1; // not process.exit(): avoids a Windows libuv assertion with open sockets
 }

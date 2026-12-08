@@ -20,6 +20,9 @@ Your question
 |---|---|---|
 | `src/config.js` | Shared settings: model name (`claude-opus-5-5`), limits (8,000 chars per page, 4 pages at once, keep 25 facts), and the `DRY_RUN` switch. | nothing |
 | `src/claude.js` | The only file that calls Claude. `askJson` returns data matching a schema (structured outputs); `writeText` streams the long report. Handles refusals, typed errors, and server-side fallbacks. | Claude API |
+| `src/llm.js` | Picks which AI to use: Anthropic key if set, else OpenRouter key, else Gemini key (or force with `LLM_PROVIDER`). The stage files only talk to this one. | the chosen provider |
+| `src/openrouter.js` | Same two functions as `claude.js`, through OpenRouter (default model `google/gemini-3.7-flash`, change with `OPENROUTER_MODEL`). This is the path the real test ran on. | OpenRouter |
+| `src/gemini.js` | Same again, using Google's own Gemini SDK and a Google AI Studio key. Written but not yet run against the live API. | Google Gemini |
 | `src/mocks.js` | Fake search results, pages, facts and report for dry-run mode. | nothing |
 | `src/planner.js` | Turns your question into 3 (quick) or 5 (deep) sub-questions. | Claude |
 | `src/search.js` | Gets the top 5 links per sub-question. | Tavily |
@@ -63,11 +66,13 @@ npm run dry          # browser at http://localhost:3000
 npm run cli:dry -- "any question"
 ```
 
-**Real runs:** copy `.env.example` to `.env` and paste your keys yourself:
+**Real runs:** copy `.env.example` to `.env` and paste your keys yourself, in a text editor (never into chat or the terminal). You need **one** AI key:
 
 ```
-ANTHROPIC_API_KEY=      (or skip it and run `ant auth login` once)
-TAVILY_API_KEY=
+ANTHROPIC_API_KEY=      (Claude; or skip it and run `ant auth login` once)
+OPENROUTER_API_KEY=     (used if there is no Anthropic key)
+GEMINI_API_KEY=         (Google AI Studio key; used if neither of the above)
+TAVILY_API_KEY=         (optional if you ran `tvly login`: search then uses that login)
 FIRECRAWL_API_KEY=      (optional)
 PORT=3000
 ```
@@ -79,16 +84,23 @@ npm run cli -- "Indian D2C tea market 2026" --deep
 
 Reports land in `reports/`.
 
-## Rough cost per report (estimates, not yet measured)
+## The first real run
 
-- Claude (`claude-opus-5-5`, $4 in / $20 out per million tokens): a quick run reads about 15 pages through the notes step (roughly 40,000 input tokens) plus planning, ranking and a 2,000-3,000 word report. Expect roughly **$0.30 to $0.60**. A deep run (5 questions, about 25 pages) roughly **$0.60 to $1.20**.
+Question: "Indian D2C tea market 2026" (quick mode, OpenRouter with `google/gemini-3.7-flash`, search through Tavily). It planned 3 sub-questions, found 15 pages, read 12 (3 were skipped with warnings: a timeout, a Facebook post and a YouTube page with no readable text), kept 21 facts, and wrote a report of about 940 words with 10 distinct sources. All 10 sources are cited, no citation number is out of range, and only one long sentence has no citation (it is the report saying the facts don't cover something). Token usage was not recorded, so the cost below is still an estimate.
+
+## Rough cost per report (estimates, not measured)
+
+- On the Gemini 3.7 Flash route ($0.75 in / $3.75 out per million tokens): roughly **a few cents** per quick report (tens of thousands of input tokens, a few thousand output).
+- If you use Claude (`claude-opus-5-5`, $4 in / $20 out per million tokens): a quick run reads about 15 pages through the notes step (roughly 40,000 input tokens) plus planning, ranking and a 2,000-3,000 word report. Expect roughly **$0.30 to $0.60**. A deep run (5 questions, about 25 pages) roughly **$0.60 to $1.20**.
 - Tavily: 1 search credit per sub-question (3 or 5 per report); the free tier covers many reports.
 - Firecrawl: optional, about 1 credit per page; plain fetch is free.
 - The first real run will print real numbers; update this section from it.
 
 ## Notes on spec choices
 
-- Server-side refusal fallbacks (`server-side-fallback-2026-07-01`, `fallbacks: "default"`) are on. If the API ever rejects them, `claude.js` retries once without and logs a warning. Not yet confirmed against the live API.
+- **Changed from the spec:** the spec said Claude only. Because Anthropic needs paid credit, I added OpenRouter and Gemini backends behind `llm.js`. The Claude path (`claude.js`: structured outputs, effort levels, server-side refusal fallbacks `server-side-fallback-2026-07-01`) is written but has **not** been run against the live Claude API, so the fallbacks are unconfirmed. On OpenRouter/Gemini the spec's effort levels do not apply.
+- The first model I tried (`gemini-2.5-flash`) had been retired; the code now defaults to `gemini-3.7-flash`. Model names change, so if a run says "no longer available", pick a current one from openrouter.ai/models and set `OPENROUTER_MODEL`.
+- Tavily: if there is no `TAVILY_API_KEY`, `search.js` runs the Tavily CLI (`tvly search`), which uses the login from `tvly login`. The search text is passed through stdin, never on a command line.
 - `node --env-file-if-exists=.env` is used (instead of `--env-file=.env`) so dry runs work before `.env` exists.
 - Notes, ranker and planner use the effort levels from the spec (planner and writer `high`; notes and ranker `low`). No `temperature` and no `thinking` settings are sent.
 

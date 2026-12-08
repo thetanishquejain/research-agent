@@ -6,7 +6,7 @@ import { takeNotes } from './notes.js';
 import { rankFacts } from './ranker.js';
 import { writeReport } from './writer.js';
 import { exportReport } from './exporter.js';
-import { explainError } from './claude.js';
+import { explainError } from './llm.js';
 import { LIMITS, isDry } from './config.js';
 
 /**

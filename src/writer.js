@@ -1,5 +1,5 @@
 // Box 5: write the report with [n] citations. Code (not Claude) builds the Sources list, so numbers always match.
-import { writeText } from './claude.js';
+import { writeText } from './llm.js';
 import { isDry } from './config.js';
 import { mockReport } from './mocks.js';
 
