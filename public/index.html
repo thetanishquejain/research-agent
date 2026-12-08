@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Agent</title>
+<style>
+  :root { --fg:#1f2430; --muted:#6b7280; --line:#e3e6ec; --accent:#2f5bea; --bg:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:820px; margin:0 auto; padding:2rem 1rem 4rem; }
+  h1 { margin:0 0 .25rem; font-size:1.6rem; }
+  .sub { color:var(--muted); margin:0 0 1.5rem; }
+  #dry { display:none; background:#fff4d6; border:1px solid #f0d48a; padding:.5rem .75rem; border-radius:8px; margin-bottom:1rem; font-size:.9rem; }
+  form { display:flex; flex-wrap:wrap; gap:.5rem; }
+  textarea { flex:1 1 100%; min-height:5rem; padding:.7rem; font:inherit; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  select, button { font:inherit; padding:.55rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; }
+  button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
+  button:disabled { opacity:.55; cursor:progress; }
+  :focus-visible { outline:3px solid #9db4ff; outline-offset:2px; }
+  #progress { list-style:none; padding:0; margin:1.5rem 0; font-size:.95rem; color:var(--muted); }
+  #progress li { padding:.15rem 0; white-space:pre-wrap; }
+  #progress li.warn { color:#9a5b00; }
+  #progress li.err { color:#b42318; font-weight:600; }
+  #downloads { display:none; gap:.75rem; margin:1rem 0; }
+  #downloads a { padding:.35rem .8rem; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--accent); text-decoration:none; }
+  #report { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem 1.5rem; display:none; }
+  #report blockquote { border-left:4px solid var(--line); margin:0; padding:.1rem 1rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Research Agent</h1>
+  <p class="sub">Ask a question; get a sourced report.</p>
+  <div id="dry">DRY RUN mode: all data is fake. Nothing is sent to any outside service.</div>
+
+  <form id="form">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Question</label>
+    <textarea id="q" placeholder="e.g. Indian D2C tea market 2026" required minlength="3" maxlength="500"></textarea>
+    <label for="depth" style="align-self:center">Depth</label>
+    <select id="depth">
+      <option value="quick">Quick (3 questions)</option>
+      <option value="deep">Deep (5 questions)</option>
+    </select>
+    <button id="go" type="submit">Research</button>
+  </form>
+
+  <ul id="progress" aria-live="polite"></ul>
+  <div id="downloads"></div>
+  <article id="report"></article>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const form = $('form'), go = $('go'), list = $('progress'), report = $('report'), downloads = $('downloads');
+
+fetch('/api/config').then((r) => r.json()).then((c) => { if (c.dry) $('dry').style.display = 'block'; });
+
+function addLine(text, cls) {
+  const li = document.createElement('li');
+  li.textContent = text; // textContent: never trust text that may come from web pages
+  if (cls) li.className = cls;
+  list.appendChild(li);
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  go.disabled = true;
+  list.innerHTML = ''; report.style.display = 'none'; downloads.style.display = 'none'; downloads.innerHTML = '';
+  addLine('Starting…');
+  try {
+    const res = await fetch('/api/research', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: $('q').value, depth: $('depth').value }),
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || 'Request failed');
+    listen(body.id);
+  } catch (err) {
+    addLine(err.message, 'err'); go.disabled = false;
+  }
+});
+
+function listen(id) {
+  const es = new EventSource(`/api/research/${id}/events`);
+  es.onmessage = (m) => {
+    const ev = JSON.parse(m.data);
+    if (ev.type === 'step') addLine(ev.message, ev.message.startsWith('⚠') ? 'warn' : '');
+    if (ev.type === 'error') { addLine('Error: ' + ev.message, 'err'); finish(es); }
+    if (ev.type === 'done') {
+      report.innerHTML = ev.html; // server-sanitized HTML (raw HTML escaped, http(s) links only)
+      report.style.display = 'block';
+      for (const [label, key] of [['.md', 'md'], ['.html', 'html'], ['.docx', 'docx']]) {
+        const a = document.createElement('a');
+        a.href = '/reports/' + encodeURIComponent(ev.files[key]); a.textContent = 'Download ' + label; a.download = ev.files[key];
+        downloads.appendChild(a);
+      }
+      downloads.style.display = 'flex';
+      finish(es);
+    }
+  };
+  es.onerror = () => { if (es.readyState === EventSource.CLOSED) return; finish(es); };
+}
+function finish(es) { es.close(); go.disabled = false; }
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+# How I built it
+
+A small research agent in Node.js. You type a question; it plans, searches the web, reads pages, takes notes, ranks facts, and writes a report with `[1]`, `[2]` citations.
+
+## The idea in one picture
+
+```
+Your question
+   -> Plan (Claude splits it into 3-5 small questions)
+   -> for each small question, at the same time:
+        Search (Tavily)  ->  Read pages (Firecrawl or plain fetch)  ->  Notes (Claude)
+   -> Rank (Claude keeps the best 25 facts, drops repeats)
+   -> Write (Claude writes the report using only those facts)
+   -> Export (report .md, .html, .docx) + live progress in the browser
+```
+
+## What each file does
+
+| File | Job | Talks to |
+|---|---|---|
+| `src/config.js` | Shared settings: model name (`claude-opus-5-5`), limits (8,000 chars per page, 4 pages at once, keep 25 facts), and the `DRY_RUN` switch. | nothing |
+| `src/claude.js` | The only file that calls Claude. `askJson` returns data matching a schema (structured outputs); `writeText` streams the long report. Handles refusals, typed errors, and server-side fallbacks. | Claude API |
+| `src/mocks.js` | Fake search results, pages, facts and report for dry-run mode. | nothing |
+| `src/planner.js` | Turns your question into 3 (quick) or 5 (deep) sub-questions. | Claude |
+| `src/search.js` | Gets the top 5 links per sub-question. | Tavily |
+| `src/reader.js` | Gets clean text for a URL (Firecrawl if you set a key, else a plain download with the HTML stripped), trimmed to 8,000 characters. Also has `mapLimit`, which keeps at most 4 downloads running at once. | Firecrawl or the web |
+| `src/notes.js` | Pulls out facts that answer a sub-question. Each fact keeps its URL; facts with a URL we never gave Claude are thrown away. | Claude |
+| `src/ranker.js` | Removes exact repeats, asks Claude to score 0-10 and flag near-duplicates, keeps the top 25. If ranking fails it keeps the first 25 instead. | Claude |
+| `src/writer.js` | Numbers each distinct source 1..N, asks Claude to write the report citing `[n]`, then **the code** (not Claude) adds the Sources list, so numbers always match. It also flags any `[n]` with no matching source. | Claude |
+| `src/exporter.js` | Saves `.md`, `.html` and `.docx` into `reports/`. Also turns Markdown into safe HTML (raw HTML escaped, only http/https links). | local files |
+| `src/agent.js` | The boss. Runs plan, search, read, notes, rank, write, export, and emits a progress message at each step. | all of the above |
+| `src/cli.js` | Run from the terminal, no browser. | `agent.js` |
+| `src/server.js` | Web server. `POST /api/research` starts a run, `GET /api/research/:id/events` streams progress (SSE), `GET /reports/:file` serves downloads. Listens on this machine only. | `agent.js` |
+| `public/index.html` | The page: question box, depth menu, live progress list, the finished report, download links. No build step. | `server.js` |
+
+## How data moves
+
+1. **Question** (text) goes to the planner, which returns `string[]`.
+2. Each sub-question goes to search, which returns `{title, url, snippet}[]`.
+3. All unique URLs go to the reader (4 at a time), which returns `{url, title, text}`. A page that fails is logged as a warning and skipped; the run continues.
+4. Each sub-question plus its pages goes to notes, which returns `{fact, url}[]`.
+5. All facts go to the ranker, which returns the best 25 with scores.
+6. The facts go to the writer, which returns Markdown plus a Sources list.
+7. The exporter saves three files and the server sends the HTML to the browser.
+
+Each helper fails on its own: one failed search, page or notes call becomes a warning, and the run only stops if *everything* in a stage fails.
+
+## Safety choices
+
+- **Web text is data, not instructions.** Every Claude prompt that sees page text says so, and facts must carry a URL we really fetched. The dry-run fake pages even contain an "ignore previous instructions" sentence to prove nothing happens.
+- **Report HTML is sanitized** before it is shown (raw HTML escaped, `javascript:` links dropped).
+- **Keys:** only in `.env` (git-ignored). No key is in any code file. The server listens on `127.0.0.1` only.
+- **Reader refuses** non-http(s) URLs and local/private addresses.
+
+## How to run it
+
+Install once (already done): `npm install`.
+
+**Try it with no keys (fake data):**
+
+```powershell
+npm run dry          # browser at http://localhost:3000
+npm run cli:dry -- "any question"
+```
+
+**Real runs:** copy `.env.example` to `.env` and paste your keys yourself:
+
+```
+ANTHROPIC_API_KEY=      (or skip it and run `ant auth login` once)
+TAVILY_API_KEY=
+FIRECRAWL_API_KEY=      (optional)
+PORT=3000
+```
+
+```powershell
+npm start            # browser at http://localhost:3000
+npm run cli -- "Indian D2C tea market 2026" --deep
+```
+
+Reports land in `reports/`.
+
+## Rough cost per report (estimates, not yet measured)
+
+- Claude (`claude-opus-5-5`, $4 in / $20 out per million tokens): a quick run reads about 15 pages through the notes step (roughly 40,000 input tokens) plus planning, ranking and a 2,000-3,000 word report. Expect roughly **$0.30 to $0.60**. A deep run (5 questions, about 25 pages) roughly **$0.60 to $1.20**.
+- Tavily: 1 search credit per sub-question (3 or 5 per report); the free tier covers many reports.
+- Firecrawl: optional, about 1 credit per page; plain fetch is free.
+- The first real run will print real numbers; update this section from it.
+
+## Notes on spec choices
+
+- Server-side refusal fallbacks (`server-side-fallback-2026-07-01`, `fallbacks: "default"`) are on. If the API ever rejects them, `claude.js` retries once without and logs a warning. Not yet confirmed against the live API.
+- `node --env-file-if-exists=.env` is used (instead of `--env-file=.env`) so dry runs work before `.env` exists.
+- Notes, ranker and planner use the effort levels from the spec (planner and writer `high`; notes and ranker `low`). No `temperature` and no `thinking` settings are sent.
+
+## What to add next
+
+- **Exa** as a second search source (better for research papers and company pages).
+- **Local PDFs and folders** as extra sources (read text from files you point at).
+- **MCP**: expose the agent as an MCP tool so Claude Desktop or Claude Code can call "research this" directly.
+- A second pass: ask Claude "what is still missing?" and run another round of search.
+- Per-claim verification that each cited fact really appears on its page.
