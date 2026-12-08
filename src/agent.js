@@ -4,6 +4,7 @@ import { search } from './search.js';
 import { readPage, mapLimit } from './reader.js';
 import { takeNotes } from './notes.js';
 import { rankFacts } from './ranker.js';
+import { verifyFacts } from './verify.js';
 import { writeReport } from './writer.js';
 import { exportReport } from './exporter.js';
 import { explainError } from './llm.js';
@@ -76,8 +77,19 @@ export async function runResearch({ question, depth = 'quick', emit = () => {} }
 
     // 4. Rank
     step(`Ranking ${allFacts.length} facts`);
-    const facts = await rankFacts(question, allFacts);
-    step(`Kept ${facts.length} facts`);
+    const ranked = await rankFacts(question, allFacts);
+    step(`Kept ${ranked.length} facts`);
+
+    // 4b. Verify each fact against the page it came from
+    step(`Verifying ${ranked.length} facts against their pages…`);
+    const { kept, dropped, failedUrls } = await verifyFacts(ranked, pages);
+    if (failedUrls.length) warn(`Could not verify facts from ${failedUrls.length} page(s); kept them unchecked`);
+    if (dropped.length) step(`Dropped ${dropped.length} fact(s) the page does not support`);
+    let facts = kept;
+    if (!facts.length) {
+      warn('Verification removed every fact; using the unverified facts instead');
+      facts = ranked;
+    }
 
     // 5. Write
     step('Writing report…');
@@ -92,7 +104,7 @@ export async function runResearch({ question, depth = 'quick', emit = () => {} }
     // 6. Export
     step('Saving files…');
     const files = await exportReport({ question, markdown });
-    const stats = { subQuestions: subQuestions.length, pagesRead: pages.size, facts: facts.length, sources: sources.length, citedSources: citedCount };
+    const stats = { subQuestions: subQuestions.length, pagesRead: pages.size, facts: facts.length, factsDropped: dropped.length, sources: sources.length, citedSources: citedCount };
     step('Done');
     emit({ type: 'done', files, markdown, stats, warnings });
     return { files, markdown, stats, warnings };

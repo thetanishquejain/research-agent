@@ -5,7 +5,7 @@ import { mockPage } from './mocks.js';
 
 const PRIVATE_HOST = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[?::1\]?$)/i;
 
-function checkUrl(url) {
+export function checkUrl(url) {
   const u = new URL(url);
   if (!/^https?:$/.test(u.protocol)) throw new Error('only http(s) URLs are allowed');
   if (PRIVATE_HOST.test(u.hostname)) throw new Error('private/local addresses are not allowed');

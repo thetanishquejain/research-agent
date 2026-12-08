@@ -9,7 +9,8 @@ Your question
    -> Plan (Claude splits it into 3-5 small questions)
    -> for each small question, at the same time:
         Search (Tavily)  ->  Read pages (Firecrawl or plain fetch)  ->  Notes (Claude)
-   -> Rank (Claude keeps the best 25 facts, drops repeats)
+   -> Rank (keeps the best 25 facts, drops repeats)
+   -> Verify (drops facts the source page does not actually support)
    -> Write (Claude writes the report using only those facts)
    -> Export (report .md, .html, .docx) + live progress in the browser
 ```
@@ -29,6 +30,8 @@ Your question
 | `src/reader.js` | Gets clean text for a URL (Firecrawl if you set a key, else a plain download with the HTML stripped), trimmed to 8,000 characters. Also has `mapLimit`, which keeps at most 4 downloads running at once. | Firecrawl or the web |
 | `src/notes.js` | Pulls out facts that answer a sub-question. Each fact keeps its URL; facts with a URL we never gave Claude are thrown away. | Claude |
 | `src/ranker.js` | Removes exact repeats, asks Claude to score 0-10 and flag near-duplicates, keeps the top 25. If ranking fails it keeps the first 25 instead. | Claude |
+| `src/verify.js` | Fact-check step. For each kept fact, asks the AI whether the page it came from explicitly supports it (numbers, names, dates must match). Unsupported facts are dropped before the report is written. If a check fails (API error) those facts are kept and a warning is shown. | the chosen AI provider |
+| `tests/agent.test.js` | 11 offline tests (`npm test`): HTML cleaning, private-address blocking, 4-at-a-time limit, citation numbering, HTML sanitizing, ranking, notes, verification, provider choice, a full dry run, and the web server. | nothing |
 | `src/writer.js` | Numbers each distinct source 1..N, asks Claude to write the report citing `[n]`, then **the code** (not Claude) adds the Sources list, so numbers always match. It also flags any `[n]` with no matching source. | Claude |
 | `src/exporter.js` | Saves `.md`, `.html` and `.docx` into `reports/`. Also turns Markdown into safe HTML (raw HTML escaped, only http/https links). | local files |
 | `src/agent.js` | The boss. Runs plan, search, read, notes, rank, write, export, and emits a progress message at each step. | all of the above |
@@ -43,7 +46,8 @@ Your question
 3. All unique URLs go to the reader (4 at a time), which returns `{url, title, text}`. A page that fails is logged as a warning and skipped; the run continues.
 4. Each sub-question plus its pages goes to notes, which returns `{fact, url}[]`.
 5. All facts go to the ranker, which returns the best 25 with scores.
-6. The facts go to the writer, which returns Markdown plus a Sources list.
+5b. The verifier checks each of those facts against its page text and drops unsupported ones.
+6. The remaining facts go to the writer, which returns Markdown plus a Sources list.
 7. The exporter saves three files and the server sends the HTML to the browser.
 
 Each helper fails on its own: one failed search, page or notes call becomes a warning, and the run only stops if *everything* in a stage fails.
@@ -88,6 +92,13 @@ Reports land in `reports/`.
 
 Question: "Indian D2C tea market 2026" (quick mode, OpenRouter with `google/gemini-3.7-flash`, search through Tavily). It planned 3 sub-questions, found 15 pages, read 12 (3 were skipped with warnings: a timeout, a Facebook post and a YouTube page with no readable text), kept 21 facts, and wrote a report of about 940 words with 10 distinct sources. All 10 sources are cited, no citation number is out of range, and only one long sentence has no citation (it is the report saying the facts don't cover something). Token usage was not recorded, so the cost below is still an estimate.
 
+### Later runs, with fact verification and PDFs
+
+- **Deep run** (5 sub-questions, CLI): read 23 of 24 pages (one site answered "too many requests" and was skipped), kept 25 facts, verification dropped 3 as unsupported, report of about 850 words with 12 sources. All 12 cited, no out-of-range citation, every long sentence cited.
+- **Browser run** (quick): finished with the report, 11 source links and the three download buttons. Verification dropped 3 facts there too.
+- So roughly 1 in 8 facts the note-taker extracted was not actually backed by its page. That is why the verify step exists. It checks facts against the page text we fetched (trimmed to 8,000 characters), so it is a strong filter, not a proof of truth.
+- `npm test`: 11 of 11 offline tests pass.
+
 ## Rough cost per report (estimates, not measured)
 
 - On the Gemini 3.7 Flash route ($0.75 in / $3.75 out per million tokens): roughly **a few cents** per quick report (tens of thousands of input tokens, a few thousand output).
@@ -115,4 +126,5 @@ When a search result is a PDF, `reader.js` downloads it (up to 20 MB), reads the
 - Smarter PDF reading: pick the most relevant pages instead of the first ones (see PDF note).
 - **MCP**: expose the agent as an MCP tool so Claude Desktop or Claude Code can call "research this" directly.
 - A second pass: ask Claude "what is still missing?" and run another round of search.
-- Per-claim verification that each cited fact really appears on its page.
+- Verify the finished report sentence by sentence (today only the facts going in are verified).
+- Read more of each page (a smarter way to choose the part of a long page or PDF) instead of the first 8,000 characters.

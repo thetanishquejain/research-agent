@@ -54,6 +54,12 @@ export async function mockRank(facts) {
   return { items };
 }
 
+export async function mockVerify(group) {
+  await sleep(50);
+  // Pretend the page does not support facts whose text contains "B3" (exercises the drop path).
+  return { items: group.map((f, id) => ({ id, supported: !f.fact.includes('fact B3') })) };
+}
+
 /** Streams a fake Markdown report that cites the numbered facts. */
 export async function mockReport(question, facts, onToken) {
   const lines = [

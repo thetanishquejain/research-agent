@@ -6,7 +6,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "dry": "node --env-file-if-exists=.env src/server.js --dry",
     "cli": "node --env-file-if-exists=.env src/cli.js",
-    "cli:dry": "node src/cli.js --dry"
+    "cli:dry": "node src/cli.js --dry",
+    "test": "node --test \"tests/*.test.js\""
   },
   "keywords": [],
   "author": "",
