@@ -1,4 +1,5 @@
 // Box 3b: turn a URL into clean page text (Firecrawl if a key is set, else plain fetch).
+import { extractText, getDocumentProxy } from 'unpdf';
 import { isDry, LIMITS } from './config.js';
 import { mockPage } from './mocks.js';
 
@@ -46,8 +47,43 @@ async function viaFetch(url) {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const type = res.headers.get('content-type') ?? '';
+  if (/pdf/i.test(type) || /\.pdf($|\?)/i.test(url)) return viaPdf(res, url);
   if (!/text\/|html|xml/i.test(type)) throw new Error(`unsupported content type ${type}`);
   return htmlToText((await res.text()).slice(0, 2_000_000));
+}
+
+const MAX_PDF_BYTES = 20 * 1024 * 1024;
+const MAX_PDF_PAGES = 30; // enough for the useful part of a report; keeps big files fast
+
+async function viaPdf(res, url) {
+  const declared = Number(res.headers.get('content-length') ?? 0);
+  if (declared > MAX_PDF_BYTES) throw new Error('PDF is too large (over 20 MB)');
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes.length > MAX_PDF_BYTES) throw new Error('PDF is too large (over 20 MB)');
+  const pdf = await getDocumentProxy(bytes);
+  const pages = Math.min(pdf.numPages, MAX_PDF_PAGES);
+  const { text } = await extractText(pdf, {
+    mergePages: true,
+    pages: Array.from({ length: pages }, (_, i) => i + 1),
+  });
+  const meta = await pdf.getMetadata().catch(() => null);
+  const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || url);
+  // Drop short lines that repeat across pages (running headers/footers) so they don't eat the text budget.
+  const lines = text.replace(/[ \t]+/g, ' ').split('\n').map((l) => l.trim()).filter(Boolean);
+  const counts = new Map();
+  for (const l of lines) counts.set(l, (counts.get(l) ?? 0) + 1);
+  const seen = new Set();
+  const kept = lines.filter((l) => {
+    if (l.length < 120 && counts.get(l) > 2) return false;
+    if (seen.has(l)) return false;
+    seen.add(l);
+    return true;
+  });
+  return {
+    title: meta?.info?.Title?.trim() || name,
+    text: kept.join('\n'),
+    note: pdf.numPages > pages ? `first ${pages} of ${pdf.numPages} pages` : undefined,
+  };
 }
 
 /** Returns {url,title,text}. Throws on failure; callers skip the page. */

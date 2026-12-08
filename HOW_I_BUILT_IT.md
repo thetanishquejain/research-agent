@@ -96,6 +96,10 @@ Question: "Indian D2C tea market 2026" (quick mode, OpenRouter with `google/gemi
 - Firecrawl: optional, about 1 credit per page; plain fetch is free.
 - The first real run will print real numbers; update this section from it.
 
+## PDF support
+
+When a search result is a PDF, `reader.js` downloads it (up to 20 MB), reads the first 30 pages with the `unpdf` package, removes lines that repeat on many pages (running headers and footers), and trims to the usual 8,000 characters. Limitation: for a long report that budget is often mostly the table of contents. With a Firecrawl key, Firecrawl reads PDFs itself instead. Scanned PDFs (pictures of pages) have no text and are skipped with a warning.
+
 ## Notes on spec choices
 
 - **Changed from the spec:** the spec said Claude only. Because Anthropic needs paid credit, I added OpenRouter and Gemini backends behind `llm.js`. The Claude path (`claude.js`: structured outputs, effort levels, server-side refusal fallbacks `server-side-fallback-2026-07-01`) is written but has **not** been run against the live Claude API, so the fallbacks are unconfirmed. On OpenRouter/Gemini the spec's effort levels do not apply.
@@ -107,7 +111,8 @@ Question: "Indian D2C tea market 2026" (quick mode, OpenRouter with `google/gemi
 ## What to add next
 
 - **Exa** as a second search source (better for research papers and company pages).
-- **Local PDFs and folders** as extra sources (read text from files you point at).
+- **Local PDFs and folders** as extra sources (read text from files you point at). Web PDFs already work (see below).
+- Smarter PDF reading: pick the most relevant pages instead of the first ones (see PDF note).
 - **MCP**: expose the agent as an MCP tool so Claude Desktop or Claude Code can call "research this" directly.
 - A second pass: ask Claude "what is still missing?" and run another round of search.
 - Per-claim verification that each cited fact really appears on its page.
