@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { runResearch } from './agent.js';
 import { renderMarkdown, REPORTS_DIR } from './exporter.js';
 import { isDry } from './config.js';
+import { provider } from './llm.js';
 
 if (process.argv.includes('--dry')) process.env.DRY_RUN = '1';
 
@@ -36,7 +37,12 @@ function allowed(req, res) {
   return true;
 }
 
-app.get('/api/config', (_req, res) => res.json({ dry: isDry(), needsCode: !!ACCESS_CODE, locked: locked() }));
+// `setup` says only whether each key is present (never its value), to make a missing deploy variable easy to spot.
+app.get('/api/config', (_req, res) =>
+  res.json({
+    dry: isDry(), needsCode: !!ACCESS_CODE, locked: locked(),
+    setup: { provider: provider(), llmKey: !!(process.env.ANTHROPIC_API_KEY || process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY), searchKey: !!process.env.TAVILY_API_KEY },
+  }));
 
 // One request that streams its own progress (works on serverless, where a second request may hit another instance).
 app.post('/api/research/stream', async (req, res) => {
@@ -44,6 +50,9 @@ app.post('/api/research/stream', async (req, res) => {
   const depth = req.body?.depth === 'deep' ? 'deep' : 'quick';
   if (!allowed(req, res)) return;
   if (question.length < 3 || question.length > 500) return res.status(400).json({ error: 'Question must be 3 to 500 characters.' });
+  if (!isDry() && process.env.VERCEL && !(process.env.ANTHROPIC_API_KEY || process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY)) {
+    return res.status(503).json({ error: 'No AI key reached this deployment. In Vercel add OPENROUTER_API_KEY (or GEMINI_API_KEY) as a non-empty value for Production, then redeploy.' });
+  }
   if (streaming >= MAX_RUNNING) return res.status(429).json({ error: 'Busy: too many research runs in progress. Try again in a minute.' });
   streaming++;
   res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive' });
