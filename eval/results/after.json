@@ -1,0 +1,2809 @@
+{
+  "summary": {
+    "label": "after",
+    "judge": "google/gemini-4-hydrogen",
+    "when": "2026-12-08T14:17:40.525Z",
+    "questions": 6,
+    "completed": 6,
+    "sentencesJudged": 128,
+    "counts": {
+      "supported": 84,
+      "partial": 41,
+      "unsupported": 3,
+      "unverifiable": 21
+    },
+    "strictAccuracy": 0.65625,
+    "lenientAccuracy": 0.9765625,
+    "perQuestionStrict": {
+      "tea": 0.6428571428571429,
+      "batteries": 0.55,
+      "upi": 0.7037037037037037,
+      "chips": 0.65,
+      "fasting": 0.6875,
+      "euai": 0.7058823529411765
+    },
+    "avgSources": 8.666666666666666,
+    "avgSeconds": 87.83333333333333,
+    "uncitedLongSentences": 24
+  },
+  "perQuestion": [
+    {
+      "id": "tea",
+      "question": "Indian D2C tea market 2026",
+      "seconds": 102,
+      "stats": {
+        "subQuestions": 3,
+        "pagesRead": 12,
+        "facts": 25,
+        "factsDropped": 0,
+        "sourceMix": {
+          "vendor": 5,
+          "blog": 2,
+          "trade": 5,
+          "news": 2,
+          "other": 1
+        },
+        "sources": 10,
+        "citedSources": 10
+      },
+      "warnings": 3,
+      "uncited": 5,
+      "tally": {
+        "supported": 18,
+        "partial": 10,
+        "unsupported": 0,
+        "unverifiable": 0,
+        "judged": 28,
+        "strict": 0.6428571428571429,
+        "lenient": 1
+      },
+      "judged": [
+        {
+          "sentence": "In 2026, India is home to the world's largest cluster of direct-to-consumer (D2C) tea startups, driven by evolving consumer demand for premium, functional, and specialty blends [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "partial",
+          "reason": "Page confirms India has the most D2C tea startups in 2026, but does not mention consumer demand or functional/specialty blends driving it.",
+          "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+          "pairs": [
+            {
+              "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+              "verdict": "partial",
+              "reason": "Page confirms India has the most D2C tea startups in 2026, but does not mention consumer demand or functional/specialty blends driving it."
+            },
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "unsupported",
+              "reason": "The page mentions D2C brands and blend demand, but never says India has the world's largest cluster of D2C tea startups."
+            }
+          ]
+        },
+        {
+          "sentence": "Brands are adapting to changing market dynamics by shifting from discount-heavy digital customer acquisition toward omnichannel retail, subscription models, and operational efficiency [2][4].",
+          "cites": [
+            2,
+            4
+          ],
+          "verdict": "partial",
+          "reason": "The page supports moving from discounts to omnichannel and operational efficiency, but never mentions subscription models.",
+          "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+          "pairs": [
+            {
+              "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+              "verdict": "partial",
+              "reason": "The page supports moving from discounts to omnichannel and operational efficiency, but never mentions subscription models."
+            },
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "partial",
+              "reason": "The page mentions subscription services and online or shelf sales, not shifting from discount-heavy acquisition or operational efficiency."
+            }
+          ]
+        },
+        {
+          "sentence": "Concurrently, the sector faces supply-side headwinds, including climate impacts, strict regulatory compliance standards, and botanical sourcing challenges [2][6].",
+          "cites": [
+            2,
+            6
+          ],
+          "verdict": "partial",
+          "reason": "Page supports regulatory compliance and botanical sourcing challenges, but does not mention climate impacts.",
+          "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+          "pairs": [
+            {
+              "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+              "verdict": "partial",
+              "reason": "Page supports regulatory compliance and botanical sourcing challenges, but does not mention climate impacts."
+            },
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "partial",
+              "reason": "The page mentions climate change impacts and supply-demand imbalance, but omits strict regulatory compliance standards and botanical sourcing challenges."
+            }
+          ]
+        },
+        {
+          "sentence": "India leads the global D2C tea category with 199 startup brands recorded as of December 2026 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "Page is updated December 5, 2026, and states India has the most D2C tea startups globally with 199 companies.",
+          "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+          "pairs": [
+            {
+              "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+              "verdict": "supported",
+              "reason": "Page is updated December 5, 2026, and states India has the most D2C tea startups globally with 199 companies."
+            }
+          ]
+        },
+        {
+          "sentence": "Across broader retail, blog sources estimate that India's overall D2C channel will expand from approximately $11 billion to $55–60 billion by 2030, reflecting an estimated compound annual growth rate (CAGR) of roughly 38% [9].",
+          "cites": [
+            9
+          ],
+          "verdict": "partial",
+          "reason": "The growth figures and 2030 timeline match, but the page attributes the forecast to McKinsey rather than blog sources.",
+          "url": "https://categorydecoded.substack.com/p/indias-d2c-market-is-forecast-to",
+          "pairs": [
+            {
+              "url": "https://categorydecoded.substack.com/p/indias-d2c-market-is-forecast-to",
+              "verdict": "partial",
+              "reason": "The growth figures and 2030 timeline match, but the page attributes the forecast to McKinsey rather than blog sources."
+            }
+          ]
+        },
+        {
+          "sentence": "VAHDAM: Founded in Delhi in 2015, the brand has raised $28.1 million up to its Series D round and reports strong D2C and e-commerce performance driven by herbal tea offerings [1][5].",
+          "cites": [
+            1,
+            5
+          ],
+          "verdict": "partial",
+          "reason": "Page confirms VAHDAM's 2015 Delhi founding and $28.1M Series D funding, but does not mention strong performance driven by herbal tea.",
+          "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+          "pairs": [
+            {
+              "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+              "verdict": "partial",
+              "reason": "Page confirms VAHDAM's 2015 Delhi founding and $28.1M Series D funding, but does not mention strong performance driven by herbal tea."
+            },
+            {
+              "url": "https://www.factmr.com/report/herbal-tea-market",
+              "verdict": "partial",
+              "reason": "Page confirms VAHDAM's strong D2C and e-commerce herbal tea growth, but omits its 2015 Delhi founding and $28.1 million Series D funding."
+            }
+          ]
+        },
+        {
+          "sentence": "Teabox: Established in Bengaluru in 2012, it has accumulated $19 million in funding through Series B [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "Page confirms Teabox was founded in Bengaluru in 2012 and has raised $19M through its Series B stage.",
+          "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+          "pairs": [
+            {
+              "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+              "verdict": "supported",
+              "reason": "Page confirms Teabox was founded in Bengaluru in 2012 and has raised $19M through its Series B stage."
+            }
+          ]
+        },
+        {
+          "sentence": "Teamonk: Founded in Bengaluru in 2016 as an internet-first brand, it has raised $4.35 million [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "The page states Teamonk is an internet-first brand founded in 2016 in Bengaluru with $4.35M in total funding.",
+          "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brands/__JLLMC4vO2V3zOUk9QAAWK8FqMJ2U1DvTmwrMoYdk-tA/companies",
+          "pairs": [
+            {
+              "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brands/__JLLMC4vO2V3zOUk9QAAWK8FqMJ2U1DvTmwrMoYdk-tA/companies",
+              "verdict": "supported",
+              "reason": "The page states Teamonk is an internet-first brand founded in 2016 in Bengaluru with $4.35M in total funding."
+            }
+          ]
+        },
+        {
+          "sentence": "Boba Bhai: An Indian bubble tea startup founded in 2023 that has raised over $3.35 million (according to blog data) and is targeting an expansion to 150 outlets [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "The page states Boba Bhai is an Indian bubble tea startup founded in 2023 with $3.35 Mn+ raised and plans for 150 stores.",
+          "url": "https://startuptalky.com/top-beverage-startups-india",
+          "pairs": [
+            {
+              "url": "https://startuptalky.com/top-beverage-startups-india",
+              "verdict": "supported",
+              "reason": "The page states Boba Bhai is an Indian bubble tea startup founded in 2023 with $3.35 Mn+ raised and plans for 150 stores."
+            }
+          ]
+        },
+        {
+          "sentence": "Niche & Early-Stage Players: Blue Tea raised INR 50 lakh for 3% equity alongside INR 25 lakh in debt on *Shark Tank India* Season 2 [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "The page confirms Blue Tea's Shark Tank India S2 funding terms, though it does not label it a niche or early-stage player.",
+          "url": "https://startuptalky.com/top-beverage-startups-india",
+          "pairs": [
+            {
+              "url": "https://startuptalky.com/top-beverage-startups-india",
+              "verdict": "partial",
+              "reason": "The page confirms Blue Tea's Shark Tank India S2 funding terms, though it does not label it a niche or early-stage player."
+            }
+          ]
+        },
+        {
+          "sentence": "Similarly, Mumbai-based ready-to-drink brand FOMO Iced Tea raised INR 35 lakh for 6% equity on *Shark Tank India* [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "The page confirms FOMO Iced Tea's Mumbai headquarters and Shark Tank India funding, but does not call it a ready-to-drink brand.",
+          "url": "https://startuptalky.com/top-beverage-startups-india",
+          "pairs": [
+            {
+              "url": "https://startuptalky.com/top-beverage-startups-india",
+              "verdict": "partial",
+              "reason": "The page confirms FOMO Iced Tea's Mumbai headquarters and Shark Tank India funding, but does not call it a ready-to-drink brand."
+            }
+          ]
+        },
+        {
+          "sentence": "Bootstrapped Competitors: Siliguri-based Chai Chun, founded in 2015, remains unfunded while operating a vertically integrated network of proprietary physical retail stores [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "Page confirms Chai Chun is Siliguri-based, founded in 2015, unfunded, vertically integrated, and owns/operates its own chain of retail stores.",
+          "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+          "pairs": [
+            {
+              "url": "https://tracxn.com/d/trending-business-models/startups-in-d2c-tea-brand/__epQ-XCxA0sSqQLON0WhLL4e7IyfWY0T9wQV3HyYMth8/companies",
+              "verdict": "supported",
+              "reason": "Page confirms Chai Chun is Siliguri-based, founded in 2015, unfunded, vertically integrated, and owns/operates its own chain of retail stores."
+            }
+          ]
+        },
+        {
+          "sentence": "Market-research vendor projections present contrasting figures regarding tea market sizes: one vendor estimates the overall Indian tea market will grow from USD 11.23 billion in FY2025 to USD 14.90 billion in FY2033 (3.60% CAGR), while another vendor estimates the Indian herbal tea segment alone was valued at USD 24.59 billion in 2026, expanding at a 13.54% CAGR through 2034 [6][8].",
+          "cites": [
+            6,
+            8
+          ],
+          "verdict": "partial",
+          "reason": "Page supports the USD 24.59B (2026) and 13.54% CAGR herbal tea forecast, but omits the overall tea market and conflicting vendor figures.",
+          "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+          "pairs": [
+            {
+              "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+              "verdict": "partial",
+              "reason": "Page supports the USD 24.59B (2026) and 13.54% CAGR herbal tea forecast, but omits the overall tea market and conflicting vendor figures."
+            },
+            {
+              "url": "https://www.marketsandata.com/industry-reports/india-tea-market",
+              "verdict": "partial",
+              "reason": "The page states the USD 11.23B to 14.90B (3.60% CAGR) projection, but omits any contrasting vendor or herbal tea valuation."
+            }
+          ]
+        },
+        {
+          "sentence": "A third vendor projects Indian herbal tea demand to grow at a 5.6% CAGR through 2036 [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "partial",
+          "reason": "Fact.MR projects India's herbal tea demand at a 5.6% CAGR through 2036, though the page does not mention a 'third vendor'.",
+          "url": "https://www.factmr.com/report/herbal-tea-market",
+          "pairs": [
+            {
+              "url": "https://www.factmr.com/report/herbal-tea-market",
+              "verdict": "partial",
+              "reason": "Fact.MR projects India's herbal tea demand at a 5.6% CAGR through 2036, though the page does not mention a 'third vendor'."
+            }
+          ]
+        },
+        {
+          "sentence": "On a worldwide scale, the global tea market is estimated by market research to reach USD 228.45 billion in 2026 and USD 294.10 billion by 2032 at a 4.30% CAGR [10].",
+          "cites": [
+            10
+          ],
+          "verdict": "supported",
+          "reason": "The page projects the global tea market at USD 228.45 billion in 2026 and USD 294.10 billion by 2032, growing at a 4.30% CAGR.",
+          "url": "https://www.reportprime.com/tea-r20085",
+          "pairs": [
+            {
+              "url": "https://www.reportprime.com/tea-r20085",
+              "verdict": "supported",
+              "reason": "The page projects the global tea market at USD 228.45 billion in 2026 and USD 294.10 billion by 2032, growing at a 4.30% CAGR."
+            }
+          ]
+        },
+        {
+          "sentence": "Wellness & Functional Ingredients: Consumers are actively seeking immunity-boosting blends infused with ingredients like Giloy, Ashwagandha, and turmeric, as well as relaxation and digestive probiotic teas [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly lists immunity blends with Giloy, Ashwagandha, and turmeric, plus relaxation and digestive probiotic teas.",
+          "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "supported",
+              "reason": "The page explicitly lists immunity blends with Giloy, Ashwagandha, and turmeric, plus relaxation and digestive probiotic teas."
+            }
+          ]
+        },
+        {
+          "sentence": "Premiumization & Origins: Middle-class buyers are paying higher prices for organic and whole leaf teas, single-estate teas from Darjeeling and the Nilgiris, and infusions featuring exotic additions like mushrooms, rose, and hibiscus [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page states the middle class is willing to pay a premium for organic, whole-leaf, single-estate, and exotic infused teas.",
+          "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "supported",
+              "reason": "The page states the middle class is willing to pay a premium for organic, whole-leaf, single-estate, and exotic infused teas."
+            }
+          ]
+        },
+        {
+          "sentence": "Specialized Formats: Urban consumers are increasingly adopting ready-to-drink formats, such as bottled iced tea, cold brews, and instant premixes [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page notes rising demand in urban cities for bottled iced tea, cold brew, instant premixes, and RTD tea.",
+          "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "supported",
+              "reason": "The page notes rising demand in urban cities for bottled iced tea, cold brew, instant premixes, and RTD tea."
+            }
+          ]
+        },
+        {
+          "sentence": "Packaging Trends: While traditional loose leaf tea retains approximately 44% of market share, formats such as pyramid tea bags, single-serve sachets, eco-friendly packaging, and premium gift boxes are growing in popularity [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page states loose tea holds around 44% share while pyramid bags, sachets, eco-friendly packaging, and gift packs are growing.",
+          "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "supported",
+              "reason": "The page states loose tea holds around 44% share while pyramid bags, sachets, eco-friendly packaging, and gift packs are growing."
+            }
+          ]
+        },
+        {
+          "sentence": "Furthermore, market-research vendor estimates identify packs up to 120 grams as the fastest-growing pack size in herbal tea, spurred by trial-driven e-commerce purchases among millennials [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states packs up to 120 grams are fastest-growing, fueled by trial-driven e-commerce purchases and millennial consumers.",
+          "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+          "pairs": [
+            {
+              "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+              "verdict": "supported",
+              "reason": "Page explicitly states packs up to 120 grams are fastest-growing, fueled by trial-driven e-commerce purchases and millennial consumers."
+            }
+          ]
+        },
+        {
+          "sentence": "Retention and Optimization: The Indian D2C landscape is shifting focus from aggressive discounts toward customer retention, portfolio rationalization, inventory control, and supply chain improvements [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "The text states D2C brands are shifting from discount-led growth toward retention, portfolio rationalisation, tighter inventory cycles, and supply chain optimisation.",
+          "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+          "pairs": [
+            {
+              "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+              "verdict": "supported",
+              "reason": "The text states D2C brands are shifting from discount-led growth toward retention, portfolio rationalisation, tighter inventory cycles, and supply chain optimisation."
+            }
+          ]
+        },
+        {
+          "sentence": "Omnichannel Transition: Rising digital customer acquisition costs are compelling online brands to expand into physical and omnichannel retail to access wider consumer bases [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "The page notes rising digital acquisition costs and 90% offline consumption push brands to diversify distribution through omnichannel and offline expansion.",
+          "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+          "pairs": [
+            {
+              "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+              "verdict": "supported",
+              "reason": "The page notes rising digital acquisition costs and 90% offline consumption push brands to diversify distribution through omnichannel and offline expansion."
+            }
+          ]
+        },
+        {
+          "sentence": "Quick Commerce Realities: Although quick commerce serves as a key discovery channel for food and beverage brands, it remains an expensive route for customer acquisition, with non-metro markets generating just over 20% of its gross merchandise value (GMV) [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "The text states quick commerce aids discovery in food and beverage, is an expensive acquisition channel, and gets over 20% GMV from non-metros.",
+          "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+          "pairs": [
+            {
+              "url": "https://www.entrepreneur.com/en-in/news-and-trends/experts-say-2026-will-reward-discipline-not-scale-in/501635",
+              "verdict": "supported",
+              "reason": "The text states quick commerce aids discovery in food and beverage, is an expensive acquisition channel, and gets over 20% GMV from non-metros."
+            }
+          ]
+        },
+        {
+          "sentence": "Tech-Driven Personalization: D2C tea platforms are leveraging direct web sales, subscription programs, and artificial intelligence tools to suggest customized blends tailored to individual taste and health preferences [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page mentions ordering online in the D2C model, subscription services, and brands using AI to recommend flavor or health blends.",
+          "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "supported",
+              "reason": "The page mentions ordering online in the D2C model, subscription services, and brands using AI to recommend flavor or health blends."
+            }
+          ]
+        },
+        {
+          "sentence": "Agricultural & Production Pressures: The broader Indian tea industry is navigating climate change disruptions, escalating cultivation expenses, and supply imbalances following a 23% rise in domestic consumption over the past decade [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page cites climate change affecting production, rising cultivation costs, supply-demand imbalance, and a 23% consumption rise over ten years.",
+          "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.alexatea.com/tea-consumption-trends-in-india-whats-changing-in-2026",
+              "verdict": "supported",
+              "reason": "The page cites climate change affecting production, rising cultivation costs, supply-demand imbalance, and a 23% consumption rise over ten years."
+            }
+          ]
+        },
+        {
+          "sentence": "Sourcing and Traceability: The herbal tea supply chain experiences quality inconsistencies, adulteration, and botanical grading issues due to an over-reliance on informal, uncertified herb aggregators [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "Page states the supply chain faces adulteration, inconsistent grading, and quality variability due to informal aggregators lacking traceability certification.",
+          "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+          "pairs": [
+            {
+              "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+              "verdict": "supported",
+              "reason": "Page states the supply chain faces adulteration, inconsistent grading, and quality variability due to informal aggregators lacking traceability certification."
+            }
+          ]
+        },
+        {
+          "sentence": "Regulatory Compliance: The Food Safety and Standards Authority of India (FSSAI) has tightened maximum residue limits (MRLs) for pesticides in herbal infusions, placing compliance pressure on small and mid-sized tea producers that lack standardized Good Manufacturing Practice (GMP) infrastructure [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "Page states FSSAI's tightening of pesticide maximum residue limits pressures small and mid-tier manufacturers lacking standardized Good Manufacturing Practice facilities.",
+          "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+          "pairs": [
+            {
+              "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+              "verdict": "supported",
+              "reason": "Page states FSSAI's tightening of pesticide maximum residue limits pressures small and mid-tier manufacturers lacking standardized Good Manufacturing Practice facilities."
+            }
+          ]
+        },
+        {
+          "sentence": "Sizing estimates for the Indian tea market show unresolved conflicts between market-research vendors, with one vendor's valuation of the herbal tea niche ($24.59 billion in 2026) significantly exceeding another vendor's valuation for the entire Indian tea market ($11.23 billion in FY2025) [6][8].",
+          "cites": [
+            6,
+            8
+          ],
+          "verdict": "partial",
+          "reason": "Page states the $24.59 billion (2026) herbal tea valuation, but does not mention another vendor, $11.23 billion, or unresolved conflicts.",
+          "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+          "pairs": [
+            {
+              "url": "https://www.thereportcubes.com/report-store/herbal-tea-market-india",
+              "verdict": "partial",
+              "reason": "Page states the $24.59 billion (2026) herbal tea valuation, but does not mention another vendor, $11.23 billion, or unresolved conflicts."
+            },
+            {
+              "url": "https://www.marketsandata.com/industry-reports/india-tea-market",
+              "verdict": "partial",
+              "reason": "The page supports the USD 11.23 billion FY2025 valuation, but does not mention conflicting vendor estimates or the $24.59 billion figure."
+            }
+          ]
+        }
+      ],
+      "report": "indian-d2c-tea-market-2026-20261208140607.md"
+    },
+    {
+      "id": "batteries",
+      "question": "How do solid-state batteries compare with lithium-ion batteries in 2026?",
+      "seconds": 82,
+      "stats": {
+        "subQuestions": 3,
+        "pagesRead": 8,
+        "facts": 19,
+        "factsDropped": 0,
+        "sourceMix": {
+          "other": 7,
+          "vendor": 2,
+          "blog": 4,
+          "news": 2
+        },
+        "sources": 7,
+        "citedSources": 7
+      },
+      "warnings": 5,
+      "uncited": 3,
+      "tally": {
+        "supported": 11,
+        "partial": 9,
+        "unsupported": 0,
+        "unverifiable": 3,
+        "judged": 20,
+        "strict": 0.55,
+        "lenient": 1
+      },
+      "judged": [
+        {
+          "sentence": "In 2026, solid-state batteries are projected to offer substantial performance benefits over traditional lithium-ion batteries, including enhanced safety, faster charging, higher energy density, and extended lifespans [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "partial",
+          "reason": "Page lists those four advantages, but notes they are largely theoretical or lab-based and projects only niche presence in 2026.",
+          "url": "https://nexusvolt.com/post/solid-state-battery-vs-lithium-ion-2026-ultimate-guide",
+          "pairs": [
+            {
+              "url": "https://nexusvolt.com/post/solid-state-battery-vs-lithium-ion-2026-ultimate-guide",
+              "verdict": "partial",
+              "reason": "Page lists those four advantages, but notes they are largely theoretical or lab-based and projects only niche presence in 2026."
+            }
+          ]
+        },
+        {
+          "sentence": "However, lithium-ion technology remains the dominant and more cost-effective choice due to mature, high-speed automated manufacturing lines [1][3].",
+          "cites": [
+            1,
+            3
+          ],
+          "verdict": "partial",
+          "reason": "Page says Li-ion dominates due to lower cost and established manufacturing processes, but never mentions high-speed automated manufacturing lines.",
+          "url": "https://nexusvolt.com/post/solid-state-battery-vs-lithium-ion-2026-ultimate-guide",
+          "pairs": [
+            {
+              "url": "https://nexusvolt.com/post/solid-state-battery-vs-lithium-ion-2026-ultimate-guide",
+              "verdict": "partial",
+              "reason": "Page says Li-ion dominates due to lower cost and established manufacturing processes, but never mentions high-speed automated manufacturing lines."
+            },
+            {
+              "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "While semi-solid-state batteries have reached select vehicles, true all-solid-state batteries remain largely in pilot manufacturing, testing, and vehicle validation stages [3][4].",
+          "cites": [
+            3,
+            4
+          ],
+          "verdict": "partial",
+          "reason": "The page states semi-solid batteries are in some vehicles and solid-state are in testing/validation, but does not mention pilot manufacturing or vehicle validation.",
+          "url": "https://www.polarismarketresearch.com/blog/solid-state-vs-semi-solid-ev-batteries-who-is-actually-shipping",
+          "pairs": [
+            {
+              "url": "https://www.polarismarketresearch.com/blog/solid-state-vs-semi-solid-ev-batteries-who-is-actually-shipping",
+              "verdict": "partial",
+              "reason": "The page states semi-solid batteries are in some vehicles and solid-state are in testing/validation, but does not mention pilot manufacturing or vehicle validation."
+            },
+            {
+              "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "One account states that conventional lithium-ion batteries deliver 250 to 300 Wh/kg, whereas solid-state batteries provide 350 to 400 Wh/kg, with next-generation designs projected to reach 450 to 500 Wh/kg [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states 250-300 Wh/kg for traditional lithium-ion, 350-400 Wh/kg for solid state, and 450-500 Wh/kg projected next-generation.",
+          "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+          "pairs": [
+            {
+              "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+              "verdict": "supported",
+              "reason": "Page explicitly states 250-300 Wh/kg for traditional lithium-ion, 350-400 Wh/kg for solid state, and 450-500 Wh/kg projected next-generation."
+            }
+          ]
+        },
+        {
+          "sentence": "Another account reports lower baseline figures for lithium-ion (160 to 250 Wh/kg) and a broader potential range for solid-state batteries (250 to 800 Wh/kg) [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "partial",
+          "reason": "Page lists 160-250 Wh/kg for lithium-ion and 250-800 Wh/kg for solid-state, but does not call them lower or broader than another account.",
+          "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+          "pairs": [
+            {
+              "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+              "verdict": "partial",
+              "reason": "Page lists 160-250 Wh/kg for lithium-ion and 250-800 Wh/kg for solid-state, but does not call them lower or broader than another account."
+            }
+          ]
+        },
+        {
+          "sentence": "Regarding operational lifespan, solid-state batteries offer roughly twice the cycle life of traditional lithium-ion batteries [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states cycle life is 2x longer for solid-state batteries (1,000-1,500 vs 500-800 cycles).",
+          "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+          "pairs": [
+            {
+              "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+              "verdict": "supported",
+              "reason": "Page explicitly states cycle life is 2x longer for solid-state batteries (1,000-1,500 vs 500-800 cycles)."
+            }
+          ]
+        },
+        {
+          "sentence": "Lithium-ion cells degrade over time from high operating temperatures and deep discharge cycles [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page states lithium-ion batteries degrade over time from high temperature and deep discharge cycles.",
+          "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+          "pairs": [
+            {
+              "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+              "verdict": "supported",
+              "reason": "Page states lithium-ion batteries degrade over time from high temperature and deep discharge cycles."
+            }
+          ]
+        },
+        {
+          "sentence": "In contrast, solid-state batteries show potential for greater longevity, though they still face technical challenges related to crack formation in solid electrolytes during repeated charging cycles [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page states solid-state batteries have potential for longer lifespan but face crack formation in solid electrolytes during charging cycles.",
+          "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+          "pairs": [
+            {
+              "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+              "verdict": "supported",
+              "reason": "Page states solid-state batteries have potential for longer lifespan but face crack formation in solid electrolytes during charging cycles."
+            }
+          ]
+        },
+        {
+          "sentence": "Solid-state batteries achieve significantly faster charging rates with less sensitivity to temperature fluctuations [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "partial",
+          "reason": "Page notes less sensitivity to temperature fluctuations, but frames ultra-fast charging as potential or prototype-level rather than generally achieved.",
+          "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+          "pairs": [
+            {
+              "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+              "verdict": "partial",
+              "reason": "Page notes less sensitivity to temperature fluctuations, but frames ultra-fast charging as potential or prototype-level rather than generally achieved."
+            }
+          ]
+        },
+        {
+          "sentence": "While lithium-ion batteries typically require 45 to 90 minutes to charge from 0% to 80% at safe rates of 0.5C to 1C, solid-state batteries can achieve an 80% charge in 15 to 25 minutes at rates of 2C to 5C [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "Charging Speed Comparison Table lists 0-80% charging at 45-90 min (0.5-1C) for lithium-ion and 15-25 min (2-5C) for solid state.",
+          "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+          "pairs": [
+            {
+              "url": "https://wesbattery.com/guides-solid-state-battery-vs-lithium-ion",
+              "verdict": "supported",
+              "reason": "Charging Speed Comparison Table lists 0-80% charging at 45-90 min (0.5-1C) for lithium-ion and 15-25 min (2-5C) for solid state."
+            }
+          ]
+        },
+        {
+          "sentence": "In terms of safety, solid-state batteries use non-flammable solid electrolytes that considerably lower fire risks, eliminate gas venting concerns, and simplify thermal management compared to the flammable liquid electrolytes found in lithium-ion cells [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page states non-flammable solid electrolytes significantly reduce fire risk, eliminate gas venting, and ease temperature control compared to flammable liquid electrolytes.",
+          "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+          "pairs": [
+            {
+              "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+              "verdict": "supported",
+              "reason": "Page states non-flammable solid electrolytes significantly reduce fire risk, eliminate gas venting, and ease temperature control compared to flammable liquid electrolytes."
+            }
+          ]
+        },
+        {
+          "sentence": "In 2026, true all-solid-state electric vehicle batteries remain primarily in the validation and testing phase, whereas semi-solid-state batteries have entered commercial availability in select vehicles, according to assessments from a market-research vendor [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "Polaris Market Research states that in 2026, semi-solid batteries are in some launched/production EVs while true solid-state batteries remain in testing and validation.",
+          "url": "https://www.polarismarketresearch.com/blog/solid-state-vs-semi-solid-ev-batteries-who-is-actually-shipping",
+          "pairs": [
+            {
+              "url": "https://www.polarismarketresearch.com/blog/solid-state-vs-semi-solid-ev-batteries-who-is-actually-shipping",
+              "verdict": "supported",
+              "reason": "Polaris Market Research states that in 2026, semi-solid batteries are in some launched/production EVs while true solid-state batteries remain in testing and validation."
+            }
+          ]
+        },
+        {
+          "sentence": "Lithium-ion batteries continue to benefit from decades of high-speed automated manufacturing refinement, while true all-solid-state cells exist only in small pilot production runs [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+          "pairs": [
+            {
+              "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "Pilot Production: On February 4, 2026, QuantumScape launched its automated pilot production facility, the Eagle Line, in California [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The February 13, 2026 article states QuantumScape launched its automated Eagle Line pilot facility in California on February 4.",
+          "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+          "pairs": [
+            {
+              "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+              "verdict": "supported",
+              "reason": "The February 13, 2026 article states QuantumScape launched its automated Eagle Line pilot facility in California on February 4."
+            }
+          ]
+        },
+        {
+          "sentence": "Automaker Validation: Stellantis plans to deploy a demonstration fleet featuring solid-state batteries from Factorial Energy in 2026 [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The February 2026 article states Stellantis plans to launch a demonstration fleet with Factorial Energy solid-state batteries later that year.",
+          "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+          "pairs": [
+            {
+              "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+              "verdict": "supported",
+              "reason": "The February 2026 article states Stellantis plans to launch a demonstration fleet with Factorial Energy solid-state batteries later that year."
+            }
+          ]
+        },
+        {
+          "sentence": "Chinese automaker Chery Automobile is also conducting pilot tests and vehicle validation in 2026 [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "partial",
+          "reason": "The page states Chery Automobile is preparing for pilot tests and vehicle validation in 2026, not currently conducting them.",
+          "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+          "pairs": [
+            {
+              "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+              "verdict": "partial",
+              "reason": "The page states Chery Automobile is preparing for pilot tests and vehicle validation in 2026, not currently conducting them."
+            }
+          ]
+        },
+        {
+          "sentence": "Commercial Rollout Projections: General commercialization for electric vehicle solid-state batteries is expected around 2026 to 2027 [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states solid-state battery commercialization for EVs is expected around 2026-2027.",
+          "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+          "pairs": [
+            {
+              "url": "https://www.laserax.com/blog/solid-state-vs-lithium-ion-batteries",
+              "verdict": "supported",
+              "reason": "Page explicitly states solid-state battery commercialization for EVs is expected around 2026-2027."
+            }
+          ]
+        },
+        {
+          "sentence": "Karma Automotive and Factorial Energy have scheduled the release of the solid-state equipped Karma Kaveya for late 2027 [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "partial",
+          "reason": "The page says the Karma Kaveya is scheduled for release by the end of 2027, rather than specifically late 2027.",
+          "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+          "pairs": [
+            {
+              "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+              "verdict": "partial",
+              "reason": "The page says the Karma Kaveya is scheduled for release by the end of 2027, rather than specifically late 2027."
+            }
+          ]
+        },
+        {
+          "sentence": "A blog source reports that Toyota, BYD, CATL, and Samsung SDI are targeting small-scale commercial production and initial vehicles between 2027 and 2029 [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "Page supports the 2027-2029 small-scale production and vehicle targets for these four companies, but does not call itself a blog source.",
+          "url": "https://grandpasai.com/research/solid-state-battery-commercialization-companies.html",
+          "pairs": [
+            {
+              "url": "https://grandpasai.com/research/solid-state-battery-commercialization-companies.html",
+              "verdict": "partial",
+              "reason": "Page supports the 2027-2029 small-scale production and vehicle targets for these four companies, but does not call itself a blog source."
+            }
+          ]
+        },
+        {
+          "sentence": "BMW is currently conducting road tests with 17 prototypes and aims for commercialization around 2030 [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states BMW is actively conducting road tests with 17 prototypes and plans to start commercialization around 2030.",
+          "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+          "pairs": [
+            {
+              "url": "https://thenewswheel.com/solid-state-batteries-next-big-thing-electric-vehicle-innovation",
+              "verdict": "supported",
+              "reason": "The page explicitly states BMW is actively conducting road tests with 17 prototypes and plans to start commercialization around 2030."
+            }
+          ]
+        },
+        {
+          "sentence": "Lithium-ion batteries maintain a distinct cost advantage in 2026 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "partial",
+          "reason": "Page says Li-ion is currently cheaper, but projects the 2026 cost gap will narrow and Li-ion will likely remain cost-effective for many applications.",
+          "url": "https://nexusvolt.com/post/solid-state-battery-vs-lithium-ion-2026-ultimate-guide",
+          "pairs": [
+            {
+              "url": "https://nexusvolt.com/post/solid-state-battery-vs-lithium-ion-2026-ultimate-guide",
+              "verdict": "partial",
+              "reason": "Page says Li-ion is currently cheaper, but projects the 2026 cost gap will narrow and Li-ion will likely remain cost-effective for many applications."
+            }
+          ]
+        },
+        {
+          "sentence": "According to estimates from a blog source, grid-scale lithium-ion battery costs reached approximately $100 to $150 per kilowatt-hour in 2026, whereas solid-state battery costs were estimated to be many multiples higher [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+          "pairs": [
+            {
+              "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "The same blog source estimates that solid-state battery costs may only converge toward $80 to $120 per kilowatt-hour after 2030, provided that manufacturing at scale is successfully achieved [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+          "pairs": [
+            {
+              "url": "https://www.greenfueljournal.com/post/solid-state-batteries-the-future-of-renewable-energy-storage-benefits-challenges-2030-outlook#challenges",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        }
+      ],
+      "report": "how-do-solid-state-batteries-compare-with-lithium--20261208140813.md"
+    },
+    {
+      "id": "upi",
+      "question": "India UPI digital payments volume and growth",
+      "seconds": 98,
+      "stats": {
+        "subQuestions": 3,
+        "pagesRead": 13,
+        "facts": 22,
+        "factsDropped": 0,
+        "sourceMix": {
+          "academic": 2,
+          "news": 3,
+          "trade": 6,
+          "other": 2,
+          "vendor": 1
+        },
+        "sources": 12,
+        "citedSources": 12
+      },
+      "warnings": 1,
+      "uncited": 2,
+      "tally": {
+        "supported": 19,
+        "partial": 6,
+        "unsupported": 2,
+        "unverifiable": 3,
+        "judged": 27,
+        "strict": 0.7037037037037037,
+        "lenient": 0.9259259259259259
+      },
+      "judged": [
+        {
+          "sentence": "India's Unified Payments Interface (UPI) has demonstrated substantial expansion in transaction volumes and values between 2022 and 2024 [1][3].",
+          "cites": [
+            1,
+            3
+          ],
+          "verdict": "supported",
+          "reason": "Tables 6.2.1 and 6.4.1 show UPI volume rose from 74.04 to 139.99 billion and value from ₹139.10 to ₹246.83 lakh crore (2022–2024).",
+          "url": "https://www.allfinancejournal.com/archives/2026/vol9issue6/PartA/9-6-14-702.pdf",
+          "pairs": [
+            {
+              "url": "https://www.allfinancejournal.com/archives/2026/vol9issue6/PartA/9-6-14-702.pdf",
+              "verdict": "supported",
+              "reason": "Tables 6.2.1 and 6.4.1 show UPI volume rose from 74.04 to 139.99 billion and value from ₹139.10 to ₹246.83 lakh crore (2022–2024)."
+            },
+            {
+              "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+              "verdict": "supported",
+              "reason": "The study reports consistent, substantial growth in UPI volume and value from 2020 to 2025, including 2022–2024."
+            }
+          ]
+        },
+        {
+          "sentence": "Growth has been propelled by expanding user and merchant adoption, higher transaction frequency, and low-value options like UPI Lite [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states that recent growth was driven by increased user and merchant adoption, transaction frequency, and low-value options like UPI Lite.",
+          "url": "https://www.indiatodayne.in/amp/business/story/digital-payment-in-india-growth-of-upi-and-its-reach-1330674-2026-01-13",
+          "pairs": [
+            {
+              "url": "https://www.indiatodayne.in/amp/business/story/digital-payment-in-india-growth-of-upi-and-its-reach-1330674-2026-01-13",
+              "verdict": "supported",
+              "reason": "The page explicitly states that recent growth was driven by increased user and merchant adoption, transaction frequency, and low-value options like UPI Lite."
+            }
+          ]
+        },
+        {
+          "sentence": "Market share among third-party applications remains heavily concentrated, with PhonePe and Google Pay handling the majority of transaction volume and value [8][10][11].",
+          "cites": [
+            8,
+            10,
+            11
+          ],
+          "verdict": "partial",
+          "reason": "The page shows PhonePe and Google Pay hold over 82% share by transactions, but provides no app-level transaction value data.",
+          "url": "https://tradebrains.in/money/phonepe-google-pay-or-paytm-indias-top-10-upi-apps-ranked-by-transaction-volume-in-june-2026-npci-data",
+          "pairs": [
+            {
+              "url": "https://tradebrains.in/money/phonepe-google-pay-or-paytm-indias-top-10-upi-apps-ranked-by-transaction-volume-in-june-2026-npci-data",
+              "verdict": "partial",
+              "reason": "The page shows PhonePe and Google Pay hold over 82% share by transactions, but provides no app-level transaction value data."
+            },
+            {
+              "url": "https://payments.report/upi/apps",
+              "verdict": "partial",
+              "reason": "Page shows PhonePe (45.06%) and Google Pay (31.90%) shares, but does not specify third-party apps or both volume and value."
+            },
+            {
+              "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+              "verdict": "partial",
+              "reason": "The page shows PhonePe and Google Pay hold most UPI volume and value, but never uses the term 'third-party applications'."
+            }
+          ]
+        },
+        {
+          "sentence": "Meanwhile, regulatory bodies such as the Reserve Bank of India (RBI) and the National Payments Corporation of India (NPCI) have introduced phased security mandates, pricing rules, portal consolidations, and market-share cap timelines [6][12].",
+          "cites": [
+            6,
+            12
+          ],
+          "verdict": "partial",
+          "reason": "The page covers security, pricing, and market-share rules by RBI and NPCI, but does not mention portal consolidations.",
+          "url": "https://www.oxigenwallet.com/upi/new-rules",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/new-rules",
+              "verdict": "partial",
+              "reason": "The page covers security, pricing, and market-share rules by RBI and NPCI, but does not mention portal consolidations."
+            },
+            {
+              "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+              "verdict": "unverifiable",
+              "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p"
+            }
+          ]
+        },
+        {
+          "sentence": "According to academic research, total annual UPI transaction value increased from ₹139.10 lakh crore in 2022 to ₹182.84 lakh crore in 2023, and reached ₹246.83 lakh crore in 2024 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "This journal article's Table 1 (section 6.4.1) explicitly reports UPI transaction values of ₹139.10 (2022), ₹182.84 (2023), and ₹246.83 lakh crore (2024).",
+          "url": "https://www.allfinancejournal.com/archives/2026/vol9issue6/PartA/9-6-14-702.pdf",
+          "pairs": [
+            {
+              "url": "https://www.allfinancejournal.com/archives/2026/vol9issue6/PartA/9-6-14-702.pdf",
+              "verdict": "supported",
+              "reason": "This journal article's Table 1 (section 6.4.1) explicitly reports UPI transaction values of ₹139.10 (2022), ₹182.84 (2023), and ₹246.83 lakh crore (2024)."
+            }
+          ]
+        },
+        {
+          "sentence": "Mean monthly transaction metrics recorded parallel growth over this period [3]:",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "Table 1 and the findings show both mean monthly transaction volume and value increased consecutively across 2022, 2023, and 2024.",
+          "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+          "pairs": [
+            {
+              "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+              "verdict": "supported",
+              "reason": "Table 1 and the findings show both mean monthly transaction volume and value increased consecutively across 2022, 2023, and 2024."
+            }
+          ]
+        },
+        {
+          "sentence": "In 2022, mean monthly volume was 6,250.62 million transactions with a mean monthly value of ₹10,57,025.55 crore [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "Table 1 and the 2022 analysis state mean monthly volume was 6,250.62 million and mean value was ₹10,57,025.55 crore.",
+          "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+          "pairs": [
+            {
+              "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+              "verdict": "supported",
+              "reason": "Table 1 and the 2022 analysis state mean monthly volume was 6,250.62 million and mean value was ₹10,57,025.55 crore."
+            }
+          ]
+        },
+        {
+          "sentence": "In 2023, average monthly volume rose to 9,803.42 million transactions, while average monthly value reached ₹15,24,399.60 crore [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "Table 1 and the 2023 section report average monthly volume of 9,803.42 million and mean value of ₹15,24,399.60 crore.",
+          "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+          "pairs": [
+            {
+              "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+              "verdict": "supported",
+              "reason": "Table 1 and the 2023 section report average monthly volume of 9,803.42 million and mean value of ₹15,24,399.60 crore."
+            }
+          ]
+        },
+        {
+          "sentence": "Total annual volume in 2023 was reported at 83 billion transactions by trade data [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "partial",
+          "reason": "The page states 2023 volume reached 83 billion transactions, but does not attribute this figure to trade data.",
+          "url": "https://www.orfonline.org/research/a-decade-of-upi-lessons-from-the-world-s-largest-real-time-payment-system",
+          "pairs": [
+            {
+              "url": "https://www.orfonline.org/research/a-decade-of-upi-lessons-from-the-world-s-largest-real-time-payment-system",
+              "verdict": "partial",
+              "reason": "The page states 2023 volume reached 83 billion transactions, but does not attribute this figure to trade data."
+            }
+          ]
+        },
+        {
+          "sentence": "In 2024, mean monthly volume reached 14,486.82 million transactions and mean monthly value rose to ₹20,67,311.92 crore [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "Table 1 and the 2024 section report mean monthly volume of 14,486.82 million and mean value of ₹20,67,311.92 crore.",
+          "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+          "pairs": [
+            {
+              "url": "https://www.ijprems.com/ijprems-paper/an-empirical-study-of-upi-transaction-volume-and-value-trends-in-india",
+              "verdict": "supported",
+              "reason": "Table 1 and the 2024 section report mean monthly volume of 14,486.82 million and mean value of ₹20,67,311.92 crore."
+            }
+          ]
+        },
+        {
+          "sentence": "Trade reports indicate total 2024 volume reached 17,221 crore (172.21 billion) transactions, totaling ₹246.83 lakh crore (US$ 2,852 billion) [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "partial",
+          "reason": "Page gives 17,221 crore and Rs. 246.83 lakh crore (US$ 2,852 billion) for UPI in 2024 per RBI, not total volume or trade reports.",
+          "url": "https://www.ibef.org/news/united-payments-interface-upi-dominates-digital-payments-sees-explosive-growth-over-five-years#:~:text=The%20",
+          "pairs": [
+            {
+              "url": "https://www.ibef.org/news/united-payments-interface-upi-dominates-digital-payments-sees-explosive-growth-over-five-years#:~:text=The%20",
+              "verdict": "partial",
+              "reason": "Page gives 17,221 crore and Rs. 246.83 lakh crore (US$ 2,852 billion) for UPI in 2024 per RBI, not total volume or trade reports."
+            }
+          ]
+        },
+        {
+          "sentence": "On a shorter-term basis, monthly transaction volumes climbed from 8.03 billion in January 2023 to 13.9 billion in June 2024, alongside monthly values rising from ₹12.98 trillion to ₹20.07 trillion [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page states monthly transactions rose from 8.03 billion in January 2023 to 13.9 billion by June 2024, with values climbing from ₹12.98 trillion to ₹20.07 trillion.",
+          "url": "https://helm.news/2024-10-10/indias-upi-record-yoy-growth-transaction-volumes-reaching-billion-h-as.html",
+          "pairs": [
+            {
+              "url": "https://helm.news/2024-10-10/indias-upi-record-yoy-growth-transaction-volumes-reaching-billion-h-as.html",
+              "verdict": "supported",
+              "reason": "The page states monthly transactions rose from 8.03 billion in January 2023 to 13.9 billion by June 2024, with values climbing from ₹12.98 trillion to ₹20.07 trillion."
+            }
+          ]
+        },
+        {
+          "sentence": "In the first half of 2024, UPI registered 78.97 billion transactions [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states UPI transaction volumes reached 78.97 billion in the first half of 2024.",
+          "url": "https://helm.news/2024-10-10/indias-upi-record-yoy-growth-transaction-volumes-reaching-billion-h-as.html",
+          "pairs": [
+            {
+              "url": "https://helm.news/2024-10-10/indias-upi-record-yoy-growth-transaction-volumes-reaching-billion-h-as.html",
+              "verdict": "supported",
+              "reason": "The page explicitly states UPI transaction volumes reached 78.97 billion in the first half of 2024."
+            }
+          ]
+        },
+        {
+          "sentence": "For fiscal year 2023–24, overall transaction volume reached 131.16 billion [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "The introduction explicitly states that annual UPI transactions reached 131.16 billion by fiscal year 2023-24.",
+          "url": "https://www.orfonline.org/research/a-decade-of-upi-lessons-from-the-world-s-largest-real-time-payment-system",
+          "pairs": [
+            {
+              "url": "https://www.orfonline.org/research/a-decade-of-upi-lessons-from-the-world-s-largest-real-time-payment-system",
+              "verdict": "supported",
+              "reason": "The introduction explicitly states that annual UPI transactions reached 131.16 billion by fiscal year 2023-24."
+            }
+          ]
+        },
+        {
+          "sentence": "Recent UPI expansion has been driven by increased user and merchant onboarding, higher payment frequency, and the adoption of low-value payment solutions such as UPI Lite [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "The page states recent UPI growth was driven by increased user and merchant adoption, transaction frequency, and widespread use of UPI Lite.",
+          "url": "https://www.indiatodayne.in/amp/business/story/digital-payment-in-india-growth-of-upi-and-its-reach-1330674-2026-01-13",
+          "pairs": [
+            {
+              "url": "https://www.indiatodayne.in/amp/business/story/digital-payment-in-india-growth-of-upi-and-its-reach-1330674-2026-01-13",
+              "verdict": "supported",
+              "reason": "The page states recent UPI growth was driven by increased user and merchant adoption, transaction frequency, and widespread use of UPI Lite."
+            }
+          ]
+        },
+        {
+          "sentence": "Additional anticipated long-term drivers include linking international mobile numbers, Internet of Things (IoT) smart device payments, and biometric authentication [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p",
+          "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+          "pairs": [
+            {
+              "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+              "verdict": "unverifiable",
+              "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p"
+            }
+          ]
+        },
+        {
+          "sentence": "An industry report forecasts that UPI volume will reach 1 billion transactions per day by FY28 [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p",
+          "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+          "pairs": [
+            {
+              "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+              "verdict": "unverifiable",
+              "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p"
+            }
+          ]
+        },
+        {
+          "sentence": "A market-research vendor estimates that NPCI projects 1 billion daily transactions earlier, by FY 2026–27, compared to an estimated average of 698 million daily transactions in 2025 [9].",
+          "cites": [
+            9
+          ],
+          "verdict": "partial",
+          "reason": "Page cites NPCI's FY 2026-27 projection and 698 million 2025 average, but does not call it 'earlier' than another date.",
+          "url": "https://www.imarcgroup.com/india-unified-payments-interface-market",
+          "pairs": [
+            {
+              "url": "https://www.imarcgroup.com/india-unified-payments-interface-market",
+              "verdict": "partial",
+              "reason": "Page cites NPCI's FY 2026-27 projection and 698 million 2025 average, but does not call it 'earlier' than another date."
+            }
+          ]
+        },
+        {
+          "sentence": "The same market-research vendor estimates that the total India UPI market value will reach USD 138.85 billion in 2030, representing a 5.7-fold increase from 2025 [9].",
+          "cites": [
+            9
+          ],
+          "verdict": "supported",
+          "reason": "Page states the India UPI market value is anchored at USD 138.85 Billion in 2030, a 5.7x increase from 2025.",
+          "url": "https://www.imarcgroup.com/india-unified-payments-interface-market",
+          "pairs": [
+            {
+              "url": "https://www.imarcgroup.com/india-unified-payments-interface-market",
+              "verdict": "supported",
+              "reason": "Page states the India UPI market value is anchored at USD 138.85 Billion in 2030, a 5.7x increase from 2025."
+            }
+          ]
+        },
+        {
+          "sentence": "June 2026: PhonePe held a 44.56% volume share (10.48 billion transactions), Google Pay accounted for 37.76% (7.41 billion transactions), Paytm held 6.88% (1.79 billion transactions), and Navi recorded a 2.55% share (842.51 million transactions) [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly confirms these exact June 2026 transaction counts and market/volume shares for PhonePe, Google Pay, Paytm, and Navi.",
+          "url": "https://tradebrains.in/money/phonepe-google-pay-or-paytm-indias-top-10-upi-apps-ranked-by-transaction-volume-in-june-2026-npci-data",
+          "pairs": [
+            {
+              "url": "https://tradebrains.in/money/phonepe-google-pay-or-paytm-indias-top-10-upi-apps-ranked-by-transaction-volume-in-june-2026-npci-data",
+              "verdict": "supported",
+              "reason": "The page explicitly confirms these exact June 2026 transaction counts and market/volume shares for PhonePe, Google Pay, Paytm, and Navi."
+            }
+          ]
+        },
+        {
+          "sentence": "July 2026: PhonePe processed over 10,330 million transactions worth ₹13 lakh crore, representing 49.06% of volume and 46.26% of value [10].",
+          "cites": [
+            10
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly gives these exact July 2026 figures for PhonePe: over 10,330 million transactions, ₹13 lakh crore, 49.06% volume, 46.26% value.",
+          "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+              "verdict": "supported",
+              "reason": "The page explicitly gives these exact July 2026 figures for PhonePe: over 10,330 million transactions, ₹13 lakh crore, 49.06% volume, 46.26% value."
+            }
+          ]
+        },
+        {
+          "sentence": "Google Pay captured 33.54% of volume (7,359 million transactions) and 32.75% of value (₹9.5 lakh crore) [10].",
+          "cites": [
+            10
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states Google Pay recorded 7,359 million transactions (33.54% usage) and ₹9.5 lakh crore (32.75% of value).",
+          "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+              "verdict": "supported",
+              "reason": "The page explicitly states Google Pay recorded 7,359 million transactions (33.54% usage) and ₹9.5 lakh crore (32.75% of value)."
+            }
+          ]
+        },
+        {
+          "sentence": "Paytm accounted for 6.66% of volume (1,778 million transactions) and 7.91% of value (₹1.67 lakh crore) [10].",
+          "cites": [
+            10
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states Paytm had 1,778 million transactions (6.66% of volume) and ₹1.67 lakh crore (around 7.91% of value).",
+          "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+              "verdict": "supported",
+              "reason": "The page explicitly states Paytm had 1,778 million transactions (6.66% of volume) and ₹1.67 lakh crore (around 7.91% of value)."
+            }
+          ]
+        },
+        {
+          "sentence": "October 2026: Market share by volume stood at 45.06% for PhonePe, 31.90% for Google Pay, and 7.92% for Paytm [11].",
+          "cites": [
+            11
+          ],
+          "verdict": "partial",
+          "reason": "Numbers, names, and October 2026 date match, but the page does not specify that the market share is by volume.",
+          "url": "https://payments.report/upi/apps",
+          "pairs": [
+            {
+              "url": "https://payments.report/upi/apps",
+              "verdict": "partial",
+              "reason": "Numbers, names, and October 2026 date match, but the page does not specify that the market share is by volume."
+            }
+          ]
+        },
+        {
+          "sentence": "Market Share Cap: NPCI extended the compliance deadline for its proposed 30% market share limit on individual third-party UPI apps to December 31, 2026 [12].",
+          "cites": [
+            12
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states NPCI extended the 30 percent market share cap compliance deadline for third-party UPI apps to December 31, 2026.",
+          "url": "https://www.oxigenwallet.com/upi/new-rules",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/new-rules",
+              "verdict": "supported",
+              "reason": "The page explicitly states NPCI extended the 30 percent market share cap compliance deadline for third-party UPI apps to December 31, 2026."
+            }
+          ]
+        },
+        {
+          "sentence": "Merchant Discount Rate (MDR): Effective October 15, 2026, NPCI introduced a 0.4% MDR on select Person-to-Merchant (P2M) payments exceeding ₹2,000, capped at ₹300 per transaction [12].",
+          "cites": [
+            12
+          ],
+          "verdict": "supported",
+          "reason": "The page confirms NPCI introduced a 0.4% MDR from October 15, 2026, on select P2M payments above ₹2,000, capped at ₹300.",
+          "url": "https://www.oxigenwallet.com/upi/new-rules",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/new-rules",
+              "verdict": "supported",
+              "reason": "The page confirms NPCI introduced a 0.4% MDR from October 15, 2026, on select P2M payments above ₹2,000, capped at ₹300."
+            }
+          ]
+        },
+        {
+          "sentence": "Authentication Security: RBI directions mandate two-factor authentication featuring at least one dynamic security factor for all domestic digital payments, including UPI, starting April 1, 2026 [12].",
+          "cites": [
+            12
+          ],
+          "verdict": "supported",
+          "reason": "The page states RBI directions require two-factor authentication with at least one dynamic factor for all domestic digital payments from April 1, 2026.",
+          "url": "https://www.oxigenwallet.com/upi/new-rules",
+          "pairs": [
+            {
+              "url": "https://www.oxigenwallet.com/upi/new-rules",
+              "verdict": "supported",
+              "reason": "The page states RBI directions require two-factor authentication with at least one dynamic factor for all domestic digital payments from April 1, 2026."
+            }
+          ]
+        },
+        {
+          "sentence": "Regulatory Authorizations: Effective May 1, 2025, the RBI mandated that all regulated entities use the PRAVAAH portal as a single-window platform for licenses, approvals, and authorizations [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p",
+          "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+          "pairs": [
+            {
+              "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+              "verdict": "unverifiable",
+              "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p"
+            }
+          ]
+        },
+        {
+          "sentence": "The available facts present conflicting projection timelines for reaching 1 billion daily transactions (FY28 in trade reports versus an estimated FY 2026–27 from a market-research vendor) [6][9].",
+          "cites": [
+            6,
+            9
+          ],
+          "verdict": "unsupported",
+          "reason": "Page mentions NPCI's FY 2026-27 projection only and contains no mention of FY28, trade reports, or conflicting timelines.",
+          "url": "https://www.imarcgroup.com/india-unified-payments-interface-market",
+          "pairs": [
+            {
+              "url": "https://www.imarcgroup.com/india-unified-payments-interface-market",
+              "verdict": "unsupported",
+              "reason": "Page mentions NPCI's FY 2026-27 projection only and contains no mention of FY28, trade reports, or conflicting timelines."
+            },
+            {
+              "url": "https://www.pwc.in/assets/pdfs/indian-payments-handbook-2025-2030.pdf",
+              "verdict": "unverifiable",
+              "reason": "judge error: [\n  {\n    \"code\": \"invalid_value\",\n    \"values\": [\n      \"supported\",\n      \"partial\",\n      \"unsupported\"\n    ],\n    \"p"
+            }
+          ]
+        },
+        {
+          "sentence": "Furthermore, data detailing application market share and transaction values is limited to specific snapshot months in 2026, with no comparative application-level breakdowns provided for earlier historical years [8][10][11].",
+          "cites": [
+            8,
+            10,
+            11
+          ],
+          "verdict": "unsupported",
+          "reason": "The page only presents June 2026 figures and makes no claims about data limitations or missing historical application-level breakdowns.",
+          "url": "https://tradebrains.in/money/phonepe-google-pay-or-paytm-indias-top-10-upi-apps-ranked-by-transaction-volume-in-june-2026-npci-data",
+          "pairs": [
+            {
+              "url": "https://tradebrains.in/money/phonepe-google-pay-or-paytm-indias-top-10-upi-apps-ranked-by-transaction-volume-in-june-2026-npci-data",
+              "verdict": "unsupported",
+              "reason": "The page only presents June 2026 figures and makes no claims about data limitations or missing historical application-level breakdowns."
+            },
+            {
+              "url": "https://payments.report/upi/apps",
+              "verdict": "unsupported",
+              "reason": "Contradicted by the page, which states volume, value, and share are reported monthly since April 2020 for all 93 apps."
+            },
+            {
+              "url": "https://www.oxigenwallet.com/upi/apps-market-share",
+              "verdict": "unsupported",
+              "reason": "The page does not state this limitation; it provides July 2026 app shares plus FY25-26 PhonePe figures with a YoY comparison."
+            }
+          ]
+        }
+      ],
+      "report": "india-upi-digital-payments-volume-and-growth-20261208141042.md"
+    },
+    {
+      "id": "chips",
+      "question": "Global semiconductor market size and forecast for 2026",
+      "seconds": 72,
+      "stats": {
+        "subQuestions": 3,
+        "pagesRead": 12,
+        "facts": 15,
+        "factsDropped": 1,
+        "sourceMix": {
+          "trade": 9,
+          "news": 2,
+          "other": 3,
+          "blog": 1
+        },
+        "sources": 9,
+        "citedSources": 9
+      },
+      "warnings": 3,
+      "uncited": 4,
+      "tally": {
+        "supported": 13,
+        "partial": 6,
+        "unsupported": 1,
+        "unverifiable": 0,
+        "judged": 20,
+        "strict": 0.65,
+        "lenient": 0.95
+      },
+      "judged": [
+        {
+          "sentence": "Forecasts for the 2026 global semiconductor market have undergone significant upward revisions throughout consecutive forecast cycles, with revenue projections ranging from $975 billion up to $1.8 trillion [1][2][3][5].",
+          "cites": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "verdict": "partial",
+          "reason": "The page notes an upward revision from WSTS's spring forecast, but never mentions consecutive cycles or projections from $975 billion to $1.8 trillion.",
+          "url": "https://www.semimedia.cc/wsts-raises-2026-global-semiconductor-market-forecast-to-1-655-trillion",
+          "pairs": [
+            {
+              "url": "https://www.semimedia.cc/wsts-raises-2026-global-semiconductor-market-forecast-to-1-655-trillion",
+              "verdict": "partial",
+              "reason": "The page notes an upward revision from WSTS's spring forecast, but never mentions consecutive cycles or projections from $975 billion to $1.8 trillion."
+            },
+            {
+              "url": "https://www.semiconinsider.com/2026/12/01/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-26-trillion-in-2027",
+              "verdict": "partial",
+              "reason": "The page confirms an upward revision to USD 1.8 trillion from Spring 2026, but never mentions $975 billion or multiple consecutive cycles."
+            },
+            {
+              "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7618/WSTS_FC-Release-2026-May.pdf",
+              "verdict": "partial",
+              "reason": "The page notes WSTS raised its 2026 outlook, but does not mention consecutive forecast cycles or a $975 billion to $1.8 trillion range."
+            },
+            {
+              "url": "https://www.wsts.org/76/103/Global-Semiconductor-Market-Approaches-1T-in-2026#:~:text=For%202026%2C%20WSTS%20forecasts%20the,30%20percent%20year%20over%20year.",
+              "verdict": "partial",
+              "reason": "The page lists $975 billion and $1.8T for 2026 across two releases, but does not mention consecutive forecast cycle revisions."
+            }
+          ]
+        },
+        {
+          "sentence": "Growth is driven primarily by the memory sector and computing and data storage applications [4][6].",
+          "cites": [
+            4,
+            6
+          ],
+          "verdict": "supported",
+          "reason": "The text states revenue growth is driven by DRAM and NAND, and Computing & Data Storage leads all application markets.",
+          "url": "https://www.dqindia.com/semiconductors/ai-demand-drives-941-surge-in-semiconductor-forecast-for-2026-12256490",
+          "pairs": [
+            {
+              "url": "https://www.dqindia.com/semiconductors/ai-demand-drives-941-surge-in-semiconductor-forecast-for-2026-12256490",
+              "verdict": "supported",
+              "reason": "The text states revenue growth is driven by DRAM and NAND, and Computing & Data Storage leads all application markets."
+            },
+            {
+              "url": "https://telecomlead.com/semiconductor/semiconductor-revenue-forecast-to-surge-94-in-2026-as-ai-drives-dram-nand-and-hbm-demand-127006",
+              "verdict": "supported",
+              "reason": "Page states memory is central to expansion (>50% of revenue) and Computing and Data Storage is the fastest-growing segment (>150% growth)."
+            }
+          ]
+        },
+        {
+          "sentence": "Despite strong market expansion, industry leaders and analysts highlight notable headwinds, including tariffs, raw material vulnerabilities, advanced packaging bottlenecks, and risks associated with manufacturing localization [7][8][9].",
+          "cites": [
+            7,
+            8,
+            9
+          ],
+          "verdict": "partial",
+          "reason": "The page notes tariffs, raw materials, and localization risks, but does not mention analysts or explicit advanced packaging bottlenecks.",
+          "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+          "pairs": [
+            {
+              "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+              "verdict": "partial",
+              "reason": "The page notes tariffs, raw materials, and localization risks, but does not mention analysts or explicit advanced packaging bottlenecks."
+            },
+            {
+              "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+              "verdict": "partial",
+              "reason": "Page mentions market expansion, tariffs, advanced packaging limits, and supply chain localization, but omits raw material vulnerabilities and attribution to industry leaders."
+            },
+            {
+              "url": "https://randtech.com/semiconductor-shortages-2026-supply-chain",
+              "verdict": "partial",
+              "reason": "Page mentions expansion, raw materials, packaging, and localization risks, but omits tariffs and attribution to industry leaders and analysts."
+            }
+          ]
+        },
+        {
+          "sentence": "Autumn 2025 WSTS Projection: World Semiconductor Trade Statistics (WSTS) initially projected the market to grow by more than 25 percent in 2026, reaching USD 975 billion [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "partial",
+          "reason": "The Autumn 2025 forecast projects over 25 percent growth to USD 975 billion in 2026, but never calls it an initial projection.",
+          "url": "https://www.wsts.org/76/103/Global-Semiconductor-Market-Approaches-1T-in-2026#:~:text=For%202026%2C%20WSTS%20forecasts%20the,30%20percent%20year%20over%20year.",
+          "pairs": [
+            {
+              "url": "https://www.wsts.org/76/103/Global-Semiconductor-Market-Approaches-1T-in-2026#:~:text=For%202026%2C%20WSTS%20forecasts%20the,30%20percent%20year%20over%20year.",
+              "verdict": "partial",
+              "reason": "The Autumn 2025 forecast projects over 25 percent growth to USD 975 billion in 2026, but never calls it an initial projection."
+            }
+          ]
+        },
+        {
+          "sentence": "Spring 2026 WSTS Revision: WSTS raised its projection to approximately USD 1.511 trillion, representing an expected annual growth of 89.9 percent [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "The page states the Spring 2026 WSTS forecast raised 2026 projections to $1,511,248 million (about $1.511 trillion) with 89.9 percent growth.",
+          "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7618/WSTS_FC-Release-2026-May.pdf",
+          "pairs": [
+            {
+              "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7618/WSTS_FC-Release-2026-May.pdf",
+              "verdict": "supported",
+              "reason": "The page states the Spring 2026 WSTS forecast raised 2026 projections to $1,511,248 million (about $1.511 trillion) with 89.9 percent growth."
+            }
+          ]
+        },
+        {
+          "sentence": "Post-Q2 2026 WSTS Revision: Following second-quarter 2026 data, WSTS upgraded its 2026 worldwide sales forecast to $1.655 trillion, reflecting year-over-year growth of 108 percent [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "The page states WSTS raised its 2026 worldwide sales forecast to $1.655 trillion (108% YoY growth) after second-quarter 2026 data.",
+          "url": "https://www.semimedia.cc/wsts-raises-2026-global-semiconductor-market-forecast-to-1-655-trillion",
+          "pairs": [
+            {
+              "url": "https://www.semimedia.cc/wsts-raises-2026-global-semiconductor-market-forecast-to-1-655-trillion",
+              "verdict": "supported",
+              "reason": "The page states WSTS raised its 2026 worldwide sales forecast to $1.655 trillion (108% YoY growth) after second-quarter 2026 data."
+            }
+          ]
+        },
+        {
+          "sentence": "Autumn 2026 WSTS Revision: In its Autumn 2026 forecast, WSTS projected the market to reach USD 1.8 trillion, a 127 percent growth rate for the year [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states WSTS's Autumn 2026 forecast projects 127 percent growth in 2026, reaching USD 1.8 trillion.",
+          "url": "https://www.semiconinsider.com/2026/12/01/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-26-trillion-in-2027",
+          "pairs": [
+            {
+              "url": "https://www.semiconinsider.com/2026/12/01/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-26-trillion-in-2027",
+              "verdict": "supported",
+              "reason": "The page explicitly states WSTS's Autumn 2026 forecast projects 127 percent growth in 2026, reaching USD 1.8 trillion."
+            }
+          ]
+        },
+        {
+          "sentence": "Omdia Projection: News reports indicate market research firm Omdia raised its 2026 global revenue growth forecast to 94.1 percent year on year, citing exceptional gains in DRAM and NAND [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "Page states Omdia raised its 2026 global semiconductor revenue growth forecast to 94.1% year on year due to DRAM and NAND gains.",
+          "url": "https://telecomlead.com/semiconductor/semiconductor-revenue-forecast-to-surge-94-in-2026-as-ai-drives-dram-nand-and-hbm-demand-127006",
+          "pairs": [
+            {
+              "url": "https://telecomlead.com/semiconductor/semiconductor-revenue-forecast-to-surge-94-in-2026-as-ai-drives-dram-nand-and-hbm-demand-127006",
+              "verdict": "supported",
+              "reason": "Page states Omdia raised its 2026 global semiconductor revenue growth forecast to 94.1% year on year due to DRAM and NAND gains."
+            }
+          ]
+        },
+        {
+          "sentence": "Memory Integrated Circuits: Memory ICs are projected to make up more than 50 percent of total semiconductor revenue in 2026 [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states that Memory ICs are expected to account for more than 50% of total semiconductor revenue in 2026.",
+          "url": "https://www.dqindia.com/semiconductors/ai-demand-drives-941-surge-in-semiconductor-forecast-for-2026-12256490",
+          "pairs": [
+            {
+              "url": "https://www.dqindia.com/semiconductors/ai-demand-drives-941-surge-in-semiconductor-forecast-for-2026-12256490",
+              "verdict": "supported",
+              "reason": "The page explicitly states that Memory ICs are expected to account for more than 50% of total semiconductor revenue in 2026."
+            }
+          ]
+        },
+        {
+          "sentence": "According to blog reporting, production capacity for High Bandwidth Memory (HBM) is largely committed through 2026 across leading suppliers, causing an artificial intelligence (AI) supply chain bottleneck due to complex advanced packaging technologies [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "Page supports HBM capacity commitment through 2026 and advanced packaging bottlenecks, but does not identify itself as blog reporting.",
+          "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+              "verdict": "partial",
+              "reason": "Page supports HBM capacity commitment through 2026 and advanced packaging bottlenecks, but does not identify itself as blog reporting."
+            }
+          ]
+        },
+        {
+          "sentence": "Computing and Data Storage: Computing and Data Storage is projected to be the fastest-growing application segment in 2026, with revenues increasing by over 150 percent year on year and nearing $1 trillion [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states Computing and Data Storage is the fastest-growing 2026 application market, rising over 150% year on year toward $1 trillion.",
+          "url": "https://telecomlead.com/semiconductor/semiconductor-revenue-forecast-to-surge-94-in-2026-as-ai-drives-dram-nand-and-hbm-demand-127006",
+          "pairs": [
+            {
+              "url": "https://telecomlead.com/semiconductor/semiconductor-revenue-forecast-to-surge-94-in-2026-as-ai-drives-dram-nand-and-hbm-demand-127006",
+              "verdict": "supported",
+              "reason": "Page explicitly states Computing and Data Storage is the fastest-growing 2026 application market, rising over 150% year on year toward $1 trillion."
+            }
+          ]
+        },
+        {
+          "sentence": "Automotive: In contrast to the computing boom, a blog source estimates that automotive semiconductors face slower near-term growth in 2026 as a result of macroeconomic factors such as tariffs, interest rates, energy prices, and consumer spending [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "Page supports slower 2026 automotive growth from those macroeconomic factors, but does not state the estimate comes from a blog source.",
+          "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+              "verdict": "partial",
+              "reason": "Page supports slower 2026 automotive growth from those macroeconomic factors, but does not state the estimate comes from a blog source."
+            }
+          ]
+        },
+        {
+          "sentence": "Executive Concerns: Fifty-eight percent of semiconductor industry leaders anticipate that uncertain customer demand will have a significant impact over the next 12 months [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "supported",
+          "reason": "Page 15 states 58 percent of respondents expect uncertain customer demand to have a large impact over the next 12 months.",
+          "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+          "pairs": [
+            {
+              "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+              "verdict": "supported",
+              "reason": "Page 15 states 58 percent of respondents expect uncertain customer demand to have a large impact over the next 12 months."
+            }
+          ]
+        },
+        {
+          "sentence": "Furthermore, 73 percent of industry leaders identify tariffs as their primary geopolitical concern [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "supported",
+          "reason": "Page 17 explicitly states that tariffs rank as the top geopolitical concern for 73 percent of leaders.",
+          "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+          "pairs": [
+            {
+              "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+              "verdict": "supported",
+              "reason": "Page 17 explicitly states that tariffs rank as the top geopolitical concern for 73 percent of leaders."
+            }
+          ]
+        },
+        {
+          "sentence": "Resource Vulnerabilities: Leaders are monitoring pressure points in energy, chemicals, rare earths, and broader global disruptions [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "supported",
+          "reason": "Page 15 states leaders are watching pressure points in rare earths, chemicals, energy, and potential disruption from global events.",
+          "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+          "pairs": [
+            {
+              "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/global-semiconductor-industry-outlook-2026.pdf",
+              "verdict": "supported",
+              "reason": "Page 15 states leaders are watching pressure points in rare earths, chemicals, energy, and potential disruption from global events."
+            }
+          ]
+        },
+        {
+          "sentence": "Concentrated dependence on raw materials like helium, combined with disrupted shipping routes and geopolitical tensions, has exposed key supply chain vulnerabilities [9].",
+          "cites": [
+            9
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states geopolitical tensions, disrupted shipping routes, and concentrated raw materials like helium expose supply chain weaknesses.",
+          "url": "https://randtech.com/semiconductor-shortages-2026-supply-chain",
+          "pairs": [
+            {
+              "url": "https://randtech.com/semiconductor-shortages-2026-supply-chain",
+              "verdict": "supported",
+              "reason": "Page explicitly states geopolitical tensions, disrupted shipping routes, and concentrated raw materials like helium expose supply chain weaknesses."
+            }
+          ]
+        },
+        {
+          "sentence": "Manufacturing Localization: The push for regionalization and localized manufacturing across China, Europe, and the United States creates a structural mismatch, risking underutilization of new capacity because demand remains heavily concentrated in AI [9].",
+          "cites": [
+            9
+          ],
+          "verdict": "supported",
+          "reason": "Page discusses US, European, and Chinese localization strategies creating a structural mismatch and underutilization risk as AI demand concentrates.",
+          "url": "https://randtech.com/semiconductor-shortages-2026-supply-chain",
+          "pairs": [
+            {
+              "url": "https://randtech.com/semiconductor-shortages-2026-supply-chain",
+              "verdict": "supported",
+              "reason": "Page discusses US, European, and Chinese localization strategies creating a structural mismatch and underutilization risk as AI demand concentrates."
+            }
+          ]
+        },
+        {
+          "sentence": "Broader factors including export controls, trade restrictions, and macroeconomic uncertainty continue to shape investment decisions across the industry [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states trade restrictions, export controls, and macroeconomic uncertainty will continue influencing investment decisions across the semiconductor ecosystem.",
+          "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+              "verdict": "supported",
+              "reason": "Page explicitly states trade restrictions, export controls, and macroeconomic uncertainty will continue influencing investment decisions across the semiconductor ecosystem."
+            }
+          ]
+        },
+        {
+          "sentence": "The provided data reflects rapidly shifting projections from WSTS and Omdia, resulting in wide variations in growth expectations (from 25 percent up to 127 percent) depending on when the forecast was issued [1][2][3][4][5].",
+          "cites": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "verdict": "partial",
+          "reason": "The page notes WSTS revised 2026 growth up to 127 percent, but does not mention Omdia or a 25 percent forecast.",
+          "url": "https://www.semiconinsider.com/2026/12/01/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-26-trillion-in-2027",
+          "pairs": [
+            {
+              "url": "https://www.semimedia.cc/wsts-raises-2026-global-semiconductor-market-forecast-to-1-655-trillion",
+              "verdict": "unsupported",
+              "reason": "The page mentions WSTS's raised forecast, but does not mention Omdia or growth variations ranging from 25 percent to 127 percent."
+            },
+            {
+              "url": "https://www.semiconinsider.com/2026/12/01/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-26-trillion-in-2027",
+              "verdict": "partial",
+              "reason": "The page notes WSTS revised 2026 growth up to 127 percent, but does not mention Omdia or a 25 percent forecast."
+            },
+            {
+              "url": "https://www.wsts.org/esraCMS/extension/media/f/WST/7618/WSTS_FC-Release-2026-May.pdf",
+              "verdict": "unsupported",
+              "reason": "The page does not mention Omdia, rapidly shifting projections, or growth variations ranging from 25 percent to 127 percent."
+            },
+            {
+              "url": "https://www.wsts.org/76/103/Global-Semiconductor-Market-Approaches-1T-in-2026#:~:text=For%202026%2C%20WSTS%20forecasts%20the,30%20percent%20year%20over%20year.",
+              "verdict": "unsupported",
+              "reason": "The page never mentions Omdia, 127 percent growth, or rapidly shifting variations depending on when the forecast was issued."
+            },
+            {
+              "url": "https://telecomlead.com/semiconductor/semiconductor-revenue-forecast-to-surge-94-in-2026-as-ai-drives-dram-nand-and-hbm-demand-127006",
+              "verdict": "unsupported",
+              "reason": "Page mentions Omdia's 94.1% forecast, but does not mention WSTS, shifting projections, or growth expectations ranging from 25% to 127%."
+            }
+          ]
+        },
+        {
+          "sentence": "In addition, certain assessments regarding manufacturing bottlenecks, capacity utilization, and automotive trends rely on blog and non-traditional sources rather than official industry census data [7][9].",
+          "cites": [
+            7,
+            9
+          ],
+          "verdict": "unsupported",
+          "reason": "Page makes no mention of relying on blog or non-traditional sources instead of official industry census data.",
+          "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+          "pairs": [
+            {
+              "url": "https://www.kad8.com/ai/ai-infrastructure-to-push-global-semiconductor-market-beyond-1-trillion-in-2026",
+              "verdict": "unsupported",
+              "reason": "Page makes no mention of relying on blog or non-traditional sources instead of official industry census data."
+            },
+            {
+              "url": "https://randtech.com/semiconductor-shortages-2026-supply-chain",
+              "verdict": "unsupported",
+              "reason": "Page does not mention automotive trends, official industry census data, or reliance on blog and non-traditional sources."
+            }
+          ]
+        }
+      ],
+      "report": "global-semiconductor-market-size-and-forecast-for--20261208141246.md"
+    },
+    {
+      "id": "fasting",
+      "question": "What does recent research say about the health effects of intermittent fasting?",
+      "seconds": 78,
+      "stats": {
+        "subQuestions": 3,
+        "pagesRead": 10,
+        "facts": 19,
+        "factsDropped": 2,
+        "sourceMix": {
+          "academic": 10,
+          "other": 5
+        },
+        "sources": 7,
+        "citedSources": 7
+      },
+      "warnings": 5,
+      "uncited": 8,
+      "tally": {
+        "supported": 11,
+        "partial": 5,
+        "unsupported": 0,
+        "unverifiable": 7,
+        "judged": 16,
+        "strict": 0.6875,
+        "lenient": 1
+      },
+      "judged": [
+        {
+          "sentence": "Interventions lasting longer than six months indicate that fasting strategies and continuous energy restriction yield similar results for body weight and fat reduction [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "The Discussion explicitly states that both strategies had a similar effect on body weight and fat reduction in interventions lasting over six months.",
+          "url": "https://www.mdpi.com/2072-6643/16/20/3533",
+          "pairs": [
+            {
+              "url": "https://www.mdpi.com/2072-6643/16/20/3533",
+              "verdict": "supported",
+              "reason": "The Discussion explicitly states that both strategies had a similar effect on body weight and fat reduction in interventions lasting over six months."
+            }
+          ]
+        },
+        {
+          "sentence": "However, one meta-analysis identified alternate-day fasting as the only intermittent fasting protocol that provided a statistically significant benefit in weight reduction compared to continuous energy restriction, with a mean difference of -1.29 kg [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://www.inquesta.ai/article/84/the-clock-vs-the-calorie-count-what-a-decade-of-fasting-trials-actually-found",
+          "pairs": [
+            {
+              "url": "https://www.inquesta.ai/article/84/the-clock-vs-the-calorie-count-what-a-decade-of-fasting-trials-actually-found",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "In a randomized clinical trial examining patients with metabolic dysfunction-associated steatotic liver disease, no significant differences were observed between intermittent and continuous calorie restriction regarding changes in weight, lean mass, or insulin resistance [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://www.inquesta.ai/article/84/the-clock-vs-the-calorie-count-what-a-decade-of-fasting-trials-actually-found",
+          "pairs": [
+            {
+              "url": "https://www.inquesta.ai/article/84/the-clock-vs-the-calorie-count-what-a-decade-of-fasting-trials-actually-found",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "Academic research indicates that time-restricted eating decreases lean body mass [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly cites studies and an RCT demonstrating that time-restricted eating decreases lean mass.",
+          "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+          "pairs": [
+            {
+              "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+              "verdict": "supported",
+              "reason": "Page explicitly cites studies and an RCT demonstrating that time-restricted eating decreases lean mass."
+            }
+          ]
+        },
+        {
+          "sentence": "This effect is magnified during prolonged water fasting lasting between 5 and 20 days, where lean mass loss accounts for approximately two-thirds of the total weight lost [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "The page states 5–20 day water fasting causes lean mass loss of about two-thirds, but does not state this effect is magnified.",
+          "url": "https://grokipedia.com/page/Intermittent_fasting",
+          "pairs": [
+            {
+              "url": "https://grokipedia.com/page/Intermittent_fasting",
+              "verdict": "partial",
+              "reason": "The page states 5–20 day water fasting causes lean mass loss of about two-thirds, but does not state this effect is magnified."
+            }
+          ]
+        },
+        {
+          "sentence": "An academic systematic review and meta-analysis of 10 randomized controlled trials found that fasting strategies improved insulin sensitivity compared to continuous caloric restriction, demonstrating statistically significant reductions in fasting insulin (-7.46 pmol/L, p = 0.02) and HOMA-IR (-0.14, p = 0.02) [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "supported",
+          "reason": "The Abstract explicitly reports this systematic review and meta-analysis of 10 RCTs found significant reductions in fasting insulin (-7.46 pmol/L, p = 0.02) and HOMA-IR (-0.14, p = 0.02).",
+          "url": "https://www.mdpi.com/2072-6643/16/20/3533",
+          "pairs": [
+            {
+              "url": "https://www.mdpi.com/2072-6643/16/20/3533",
+              "verdict": "supported",
+              "reason": "The Abstract explicitly reports this systematic review and meta-analysis of 10 RCTs found significant reductions in fasting insulin (-7.46 pmol/L, p = 0.02) and HOMA-IR (-0.14, p = 0.02)."
+            }
+          ]
+        },
+        {
+          "sentence": "In contrast, an academic meta-analysis specifically evaluating patients with a BMI ≥ 25 kg/m² showed no statistically significant difference in HOMA-IR between intermittent fasting and caloric restriction (weighted mean difference -0.18, p = 0.10) [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "partial",
+          "reason": "Numbers match Table 6, though BMI ≥ 25 kg/m² was a subgroup analysis within a broader meta-analysis.",
+          "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.871682/full",
+          "pairs": [
+            {
+              "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.871682/full",
+              "verdict": "partial",
+              "reason": "Numbers match Table 6, though BMI ≥ 25 kg/m² was a subgroup analysis within a broader meta-analysis."
+            }
+          ]
+        },
+        {
+          "sentence": "Additional sources report that intermittent fasting improves insulin sensitivity and lowers triglyceride levels [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "The page states that intermittent fasting improves insulin sensitivity and lowers triglycerides.",
+          "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+          "pairs": [
+            {
+              "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+              "verdict": "supported",
+              "reason": "The page states that intermittent fasting improves insulin sensitivity and lowers triglycerides."
+            }
+          ]
+        },
+        {
+          "sentence": "At the cellular level, fasting has been shown to induce autophagy, a process that clears damaged cellular proteins and decreases inflammatory markers, including C-reactive protein (CRP) and interleukin-6 (IL-6) [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "The page states studies suggest fasting triggers autophagy, removing damaged proteins and reducing inflammatory markers CRP and IL-6.",
+          "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+          "pairs": [
+            {
+              "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+              "verdict": "supported",
+              "reason": "The page states studies suggest fasting triggers autophagy, removing damaged proteins and reducing inflammatory markers CRP and IL-6."
+            }
+          ]
+        },
+        {
+          "sentence": "Fasting elevates nitric oxide production, which relaxes blood vessels, improves blood circulation, lowers blood pressure, and reduces arterial plaque formation risks [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "The page states fasting increases nitric oxide production, relaxing blood vessels, improving circulation, lowering blood pressure, and reducing arterial plaque risk.",
+          "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+          "pairs": [
+            {
+              "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+              "verdict": "supported",
+              "reason": "The page states fasting increases nitric oxide production, relaxing blood vessels, improving circulation, lowering blood pressure, and reducing arterial plaque risk."
+            }
+          ]
+        },
+        {
+          "sentence": "Intermittent fasting has also been reported to lower resting heart rate, improve cholesterol profiles, and decrease blood pressure, offering potential benefits for cardiovascular patients [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "supported",
+          "reason": "The page reports intermittent fasting can lower resting heart rate and blood pressure, improve cholesterol levels, and benefit cardiovascular disease patients.",
+          "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+          "pairs": [
+            {
+              "url": "https://avicennacardiology.com/blog/intermittent-fasting-and-heart-disease",
+              "verdict": "supported",
+              "reason": "The page reports intermittent fasting can lower resting heart rate and blood pressure, improve cholesterol levels, and benefit cardiovascular disease patients."
+            }
+          ]
+        },
+        {
+          "sentence": "An academic observational analysis of NHANES data identified a higher risk of cardiovascular mortality among individuals adhering to time-restricted eating with a daily eating window under 8 hours [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "unverifiable",
+          "reason": "page could not be fetched again",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+          "pairs": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+              "verdict": "unverifiable",
+              "reason": "page could not be fetched again"
+            }
+          ]
+        },
+        {
+          "sentence": "Observational findings indicate that eating only one meal per day is associated with an adjusted hazard ratio of 1.30 for all-cause mortality and 1.83 for cardiovascular disease mortality compared to consuming three meals per day [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly reports observational data linking one meal per day to adjusted HRs of 1.30 (all-cause) and 1.83 (cardiovascular) mortality versus three meals.",
+          "url": "https://grokipedia.com/page/Intermittent_fasting",
+          "pairs": [
+            {
+              "url": "https://grokipedia.com/page/Intermittent_fasting",
+              "verdict": "supported",
+              "reason": "The page explicitly reports observational data linking one meal per day to adjusted HRs of 1.30 (all-cause) and 1.83 (cardiovascular) mortality versus three meals."
+            }
+          ]
+        },
+        {
+          "sentence": "Adverse cardiovascular impacts may be driven by lean mass reduction, circadian misalignment, and reward-based eating patterns that lead to poor dietary choices [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly links potential adverse cardiovascular effects to lean mass loss, circadian misalignment, and reward-based eating causing poor diet quality.",
+          "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+          "pairs": [
+            {
+              "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+              "verdict": "supported",
+              "reason": "Page explicitly links potential adverse cardiovascular effects to lean mass loss, circadian misalignment, and reward-based eating causing poor diet quality."
+            }
+          ]
+        },
+        {
+          "sentence": "Mild, common side effects include irritability, hunger, headaches, constipation, fatigue, bad breath, and sleep disturbances [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly lists hunger, irritability, headaches, fatigue, constipation, bad breath, and potential sleep disturbances as common mild side effects.",
+          "url": "https://grokipedia.com/page/Intermittent_fasting",
+          "pairs": [
+            {
+              "url": "https://grokipedia.com/page/Intermittent_fasting",
+              "verdict": "supported",
+              "reason": "The page explicitly lists hunger, irritability, headaches, fatigue, constipation, bad breath, and potential sleep disturbances as common mild side effects."
+            }
+          ]
+        },
+        {
+          "sentence": "Specific regimens such as 16/8 time-restricted eating carry risks of gallstone formation due to reduced gallbladder emptying and bile stasis, electrolyte imbalances, hypoglycemia, exacerbation of eating disorders, menstrual irregularities, and reductions in bone density [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "partial",
+          "reason": "The page notes 16/8 specifically for gallstones and lists the other harms as general potential IF risks, with bone density evidence mixed.",
+          "url": "https://grokipedia.com/page/Intermittent_fasting",
+          "pairs": [
+            {
+              "url": "https://grokipedia.com/page/Intermittent_fasting",
+              "verdict": "partial",
+              "reason": "The page notes 16/8 specifically for gallstones and lists the other harms as general potential IF risks, with bone density evidence mixed."
+            }
+          ]
+        },
+        {
+          "sentence": "Prolonged water fasts of 5 to 20 days also present risks of headaches, fatigue, and electrolyte disturbances [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly lists headaches, fatigue, and electrolyte imbalances as risks of prolonged water fasting lasting 5–20 days.",
+          "url": "https://grokipedia.com/page/Intermittent_fasting",
+          "pairs": [
+            {
+              "url": "https://grokipedia.com/page/Intermittent_fasting",
+              "verdict": "supported",
+              "reason": "The page explicitly lists headaches, fatigue, and electrolyte imbalances as risks of prolonged water fasting lasting 5–20 days."
+            }
+          ]
+        },
+        {
+          "sentence": "Pregnant or lactating women, as fasting during pregnancy has been modestly associated with lower neonatal birthweight, altered fetal growth parameters, and reduced amniotic fluid index, particularly during the second or third trimesters or alongside suboptimal maternal nutrition [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "unverifiable",
+          "reason": "page could not be fetched again",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+          "pairs": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+              "verdict": "unverifiable",
+              "reason": "page could not be fetched again"
+            }
+          ]
+        },
+        {
+          "sentence": "Children, adolescents, and frail older adults [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "unverifiable",
+          "reason": "page could not be fetched again",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+          "pairs": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+              "verdict": "unverifiable",
+              "reason": "page could not be fetched again"
+            }
+          ]
+        },
+        {
+          "sentence": "Individuals with diagnosed eating disorders [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "unverifiable",
+          "reason": "page could not be fetched again",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+          "pairs": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+              "verdict": "unverifiable",
+              "reason": "page could not be fetched again"
+            }
+          ]
+        },
+        {
+          "sentence": "Patients with insulin-treated or poorly controlled diabetes [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "unverifiable",
+          "reason": "page could not be fetched again",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+          "pairs": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+              "verdict": "unverifiable",
+              "reason": "page could not be fetched again"
+            }
+          ]
+        },
+        {
+          "sentence": "While randomized controlled trials evaluate specific metabolic biomarkers (e.g., HOMA-IR and lipid levels), findings conflict regarding whether these outcomes differ significantly from continuous caloric restriction [1][3][5].",
+          "cites": [
+            1,
+            3,
+            5
+          ],
+          "verdict": "partial",
+          "reason": "The page notes generally conflicting findings across studies and Table 1 shows varying individual RCT outcomes, though the meta-analysis itself reports consistent pooled conclusions.",
+          "url": "https://www.mdpi.com/2072-6643/16/20/3533",
+          "pairs": [
+            {
+              "url": "https://www.mdpi.com/2072-6643/16/20/3533",
+              "verdict": "partial",
+              "reason": "The page notes generally conflicting findings across studies and Table 1 shows varying individual RCT outcomes, though the meta-analysis itself reports consistent pooled conclusions."
+            },
+            {
+              "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.871682/full",
+              "verdict": "partial",
+              "reason": "RCTs evaluate HOMA-IR and lipids, and prior studies conflict on TC and TG vs. CR, but conflict on HOMA-IR is unstated."
+            },
+            {
+              "url": "https://www.inquesta.ai/article/84/the-clock-vs-the-calorie-count-what-a-decade-of-fasting-trials-actually-found",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "Furthermore, heightened mortality risks are derived primarily from observational data rather than clinical trials, leaving the direct causal mechanisms underlying extreme time-restricted eating and mortality partially unresolved [2][4][7].",
+          "cites": [
+            2,
+            4,
+            7
+          ],
+          "verdict": "partial",
+          "reason": "Page cites observational mortality findings and putative mechanisms while noting short trials, though it never specifies extreme time-restricted eating.",
+          "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+          "pairs": [
+            {
+              "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1524125/full",
+              "verdict": "partial",
+              "reason": "Page cites observational mortality findings and putative mechanisms while noting short trials, though it never specifies extreme time-restricted eating."
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13210042",
+              "verdict": "unverifiable",
+              "reason": "page could not be fetched again"
+            },
+            {
+              "url": "https://grokipedia.com/page/Intermittent_fasting",
+              "verdict": "partial",
+              "reason": "The page states mortality links come from observational data and do not establish causation, rather than saying causal mechanisms are partially unresolved."
+            }
+          ]
+        }
+      ],
+      "report": "what-does-recent-research-say-about-the-health-eff-20261208141437.md"
+    },
+    {
+      "id": "euai",
+      "question": "EU AI Act implementation timeline and main obligations",
+      "seconds": 95,
+      "stats": {
+        "subQuestions": 3,
+        "pagesRead": 15,
+        "facts": 20,
+        "factsDropped": 4,
+        "sourceMix": {
+          "trade": 7,
+          "other": 8
+        },
+        "sources": 7,
+        "citedSources": 7
+      },
+      "warnings": 0,
+      "uncited": 2,
+      "tally": {
+        "supported": 12,
+        "partial": 5,
+        "unsupported": 0,
+        "unverifiable": 8,
+        "judged": 17,
+        "strict": 0.7058823529411765,
+        "lenient": 1
+      },
+      "judged": [
+        {
+          "sentence": "The European Union Artificial Intelligence (AI) Act establishes a comprehensive, risk-based regulatory framework for AI systems and general-purpose AI (GPAI) models across the EU [1][3].",
+          "cites": [
+            1,
+            3
+          ],
+          "verdict": "supported",
+          "reason": "The page states the AI Act uses a risk-based approach regulating AI systems and GPAI models across the EU.",
+          "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+          "pairs": [
+            {
+              "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+              "verdict": "supported",
+              "reason": "The page states the AI Act uses a risk-based approach regulating AI systems and GPAI models across the EU."
+            },
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "Following its entry into force on 1 August 2024, its provisions are phased in through a multi-year implementation timeline extending to 2030 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "The framework imposes strict bans on unacceptable-risk practices, establishes detailed compliance mandates for high-risk and limited-risk systems, sets AI literacy rules, and introduces an enforcement architecture backed by significant administrative penalties [2][3][5].",
+          "cites": [
+            2,
+            3,
+            5
+          ],
+          "verdict": "partial",
+          "reason": "Page covers prohibited practices and high-risk obligations, but does not mention AI literacy rules, enforcement architecture, or administrative penalties.",
+          "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+          "pairs": [
+            {
+              "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+              "verdict": "partial",
+              "reason": "Page covers prohibited practices and high-risk obligations, but does not mention AI literacy rules, enforcement architecture, or administrative penalties."
+            },
+            {
+              "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+              "verdict": "partial",
+              "reason": "Page mentions prohibited practices, high-risk requirements, and financial penalties, but does not mention limited-risk systems or AI literacy rules."
+            },
+            {
+              "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+              "verdict": "partial",
+              "reason": "Page confirms bans, mandates, AI literacy, and fines, but never uses the terms 'unacceptable-risk' or 'limited-risk'."
+            }
+          ]
+        },
+        {
+          "sentence": "The EU AI Act was published in the Official Journal of the European Union on 12 July 2024 and entered into force on 1 August 2024 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "2 February 2025: Prohibitions on certain AI systems and requirements concerning AI literacy take effect [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "2 August 2025: Rules governing general-purpose AI models, governance bodies, and notified bodies begin to apply [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "2 December 2026: Bans on AI systems that generate non-consensual intimate imagery and child sexual abuse material become applicable, and the Article 50(2) transition period concludes for existing qualifying systems [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "2 August 2027: Providers of GPAI models placed on the market prior to 2 August 2025 must achieve compliance, and every EU Member State must operate at least one national AI regulatory sandbox [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "2 December 2027: Obligations for high-risk AI systems falling under Annex III areas apply, following amendments by Regulation (EU) 2026/1744 [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states that Annex III high-risk AI obligations apply from 2 December 2027 following Regulation (EU) 2026/1744.",
+          "url": "https://alicelabs.ai/en/insights/eu-ai-act-timeline-2026",
+          "pairs": [
+            {
+              "url": "https://alicelabs.ai/en/insights/eu-ai-act-timeline-2026",
+              "verdict": "supported",
+              "reason": "The page explicitly states that Annex III high-risk AI obligations apply from 2 December 2027 following Regulation (EU) 2026/1744."
+            }
+          ]
+        },
+        {
+          "sentence": "2 August 2028: Chapter III requirements for high-risk AI apply to systems classified as high-risk under Article 6(1) and Annex I [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "31 December 2030: Pre-existing AI systems that are components of large-scale IT systems listed in Annex X (placed on the market or put into service before 2 August 2027) must be brought into compliance [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "unverifiable",
+          "reason": "judge error: The model returned unreadable JSON.",
+          "url": "https://artificialintelligenceact.eu/implementation-timeline",
+          "pairs": [
+            {
+              "url": "https://artificialintelligenceact.eu/implementation-timeline",
+              "verdict": "unverifiable",
+              "reason": "judge error: The model returned unreadable JSON."
+            }
+          ]
+        },
+        {
+          "sentence": "For prohibited AI practices under Article 5, placing on the market, putting into service, and using such AI systems are entirely banned [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "The page explicitly states that placing on the market, putting into service, and using Art. 5 practices are prohibited.",
+          "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+          "pairs": [
+            {
+              "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+              "verdict": "supported",
+              "reason": "The page explicitly states that placing on the market, putting into service, and using Art. 5 practices are prohibited."
+            }
+          ]
+        },
+        {
+          "sentence": "Conversely, minimal-risk AI systems carry no specific regulatory obligations under the Act; however, Article 4 requires all providers and deployers to take measures supporting the AI literacy of their staff [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "supported",
+          "reason": "The page states minimal-risk AI has no specific obligations, while Art. 4 requires providers and deployers to support staff AI literacy.",
+          "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+          "pairs": [
+            {
+              "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+              "verdict": "supported",
+              "reason": "The page states minimal-risk AI has no specific obligations, while Art. 4 requires providers and deployers to support staff AI literacy."
+            }
+          ]
+        },
+        {
+          "sentence": "The Act assigns distinct compliance responsibilities to both providers and deployers of high-risk AI systems [2]:",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "Page details distinct obligations for providers and deployers of high-risk AI systems across dedicated sections.",
+          "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+          "pairs": [
+            {
+              "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+              "verdict": "supported",
+              "reason": "Page details distinct obligations for providers and deployers of high-risk AI systems across dedicated sections."
+            }
+          ]
+        },
+        {
+          "sentence": "Providers: Must establish a continuous risk management system, maintain a quality management system, produce comprehensive technical documentation, implement automatic logging, and report serious incidents to market surveillance authorities [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly lists lifecycle risk management, quality management, technical documentation, automatic logging, and serious incident reporting for providers.",
+          "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+          "pairs": [
+            {
+              "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+              "verdict": "supported",
+              "reason": "Page explicitly lists lifecycle risk management, quality management, technical documentation, automatic logging, and serious incident reporting for providers."
+            }
+          ]
+        },
+        {
+          "sentence": "Deployers: Must operate systems strictly in accordance with their instructions for use, maintain human oversight, immediately suspend system use and report serious incidents if risks arise, and notify employees and employee representatives when high-risk AI is used in the workplace [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "supported",
+          "reason": "Page lists instructions-for-use compliance, human oversight, suspending use and reporting risks/incidents, and informing employees/representatives for deployers.",
+          "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+          "pairs": [
+            {
+              "url": "https://www.aoshearman.com/en/insights/ao-shearman-on-tech/zooming-in-on-ai-10-eu-ai-act-what-are-the-obligations-for-high-risk-ai-systems",
+              "verdict": "supported",
+              "reason": "Page lists instructions-for-use compliance, human oversight, suspending use and reporting risks/incidents, and informing employees/representatives for deployers."
+            }
+          ]
+        },
+        {
+          "sentence": "Limited-risk systems are subject to specific transparency mandates [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "partial",
+          "reason": "The page covers specific transparency obligations under Art. 50, but never refers to them as 'limited-risk systems'.",
+          "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+          "pairs": [
+            {
+              "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+              "verdict": "partial",
+              "reason": "The page covers specific transparency obligations under Art. 50, but never refers to them as 'limited-risk systems'."
+            }
+          ]
+        },
+        {
+          "sentence": "Chatbots must clearly disclose to users that they are interacting with an AI system, and deployers must disclose artificially generated or manipulated content, such as deepfakes [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "partial",
+          "reason": "Page confirms chatbot disclosure, but limits deployer disclosure to deep fakes and public-interest texts; providers mark other synthetic content.",
+          "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+          "pairs": [
+            {
+              "url": "https://compliance-kit.eu/en/knowledge/eu-ai-act-guide",
+              "verdict": "partial",
+              "reason": "Page confirms chatbot disclosure, but limits deployer disclosure to deep fakes and public-interest texts; providers mark other synthetic content."
+            }
+          ]
+        },
+        {
+          "sentence": "Enforcement of the EU AI Act is shared across multiple bodies, including the European Commission's AI Office, national competent authorities, and the European Data Protection Supervisor [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page confirms enforcement is shared between the European Commission's AI Office, national competent authorities, and the EDPS.",
+          "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+          "pairs": [
+            {
+              "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+              "verdict": "supported",
+              "reason": "Page confirms enforcement is shared between the European Commission's AI Office, national competent authorities, and the EDPS."
+            }
+          ]
+        },
+        {
+          "sentence": "European AI Office: Oversees GPAI model providers, specific AI systems developed by the same provider or corporate group, and AI systems integrated into very large online platforms and search engines [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page states the AI Office oversees GPAI providers, certain same-group AI systems, and systems integrated into very large online platforms and search engines.",
+          "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+          "pairs": [
+            {
+              "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+              "verdict": "supported",
+              "reason": "Page states the AI Office oversees GPAI providers, certain same-group AI systems, and systems integrated into very large online platforms and search engines."
+            }
+          ]
+        },
+        {
+          "sentence": "European Artificial Intelligence Board: Coordinates the consistent application of the Act throughout the EU [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "Section 4.3 and the FAQ explicitly state the Board ensures and coordinates consistent application of the regulation across the EU.",
+          "url": "https://quantamixsolutions.com/insights/eu-ai-act-penalties-enforcement",
+          "pairs": [
+            {
+              "url": "https://quantamixsolutions.com/insights/eu-ai-act-penalties-enforcement",
+              "verdict": "supported",
+              "reason": "Section 4.3 and the FAQ explicitly state the Board ensures and coordinates consistent application of the regulation across the EU."
+            }
+          ]
+        },
+        {
+          "sentence": "National Authorities: Each EU Member State must designate at least one notifying authority (to oversee conformity assessment bodies) and at least one market surveillance authority as the primary enforcement body [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "partial",
+          "reason": "The page states member states must designate market surveillance and notifying authorities, but omits 'at least one' and says they designate conformity assessment bodies.",
+          "url": "https://www.metricauno.com/blog/eu-ai-act-penalties-enforcement-2026",
+          "pairs": [
+            {
+              "url": "https://www.metricauno.com/blog/eu-ai-act-penalties-enforcement-2026",
+              "verdict": "partial",
+              "reason": "The page states member states must designate market surveillance and notifying authorities, but omits 'at least one' and says they designate conformity assessment bodies."
+            }
+          ]
+        },
+        {
+          "sentence": "Prohibited AI Violations: Fines reach up to €35 million or 7% of worldwide annual turnover [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "supported",
+          "reason": "Page explicitly states financial penalties can reach €35 million or 7% of worldwide annual turnover for prohibited AI practices.",
+          "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+          "pairs": [
+            {
+              "url": "https://www.vitallaw.com/news/ai-enforcement-eu-ai-office-clarifies-enforcement-powers-under-ai-act/esgn0197c19f194f164925a42d386e65390ff7",
+              "verdict": "supported",
+              "reason": "Page explicitly states financial penalties can reach €35 million or 7% of worldwide annual turnover for prohibited AI practices."
+            }
+          ]
+        },
+        {
+          "sentence": "Misleading Information: Supplying incorrect or misleading information to authorities can result in administrative fines of up to €7.5 million or 1.5% of global annual turnover [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "partial",
+          "reason": "The page lists fines up to €7.5 million or 1.5% global turnover for incorrect information, but does not mention 'misleading' or 'administrative' fines.",
+          "url": "https://www.metricauno.com/blog/eu-ai-act-penalties-enforcement-2026",
+          "pairs": [
+            {
+              "url": "https://www.metricauno.com/blog/eu-ai-act-penalties-enforcement-2026",
+              "verdict": "partial",
+              "reason": "The page lists fines up to €7.5 million or 1.5% global turnover for incorrect information, but does not mention 'misleading' or 'administrative' fines."
+            }
+          ]
+        },
+        {
+          "sentence": "Calculation Rules: For standard companies, fines are calculated as the higher of the fixed euro amount or the percentage of turnover; for startups and small-to-medium enterprises (SMEs), fines are calculated as the lower of the two amounts [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "supported",
+          "reason": "Sections 1 and 6 state the higher amount applies to general/large enterprises while the lower amount applies to SMEs and startups.",
+          "url": "https://quantamixsolutions.com/insights/eu-ai-act-penalties-enforcement",
+          "pairs": [
+            {
+              "url": "https://quantamixsolutions.com/insights/eu-ai-act-penalties-enforcement",
+              "verdict": "supported",
+              "reason": "Sections 1 and 6 state the higher amount applies to general/large enterprises while the lower amount applies to SMEs and startups."
+            }
+          ]
+        }
+      ],
+      "report": "eu-ai-act-implementation-timeline-and-main-obligat-20261208141706.md"
+    }
+  ]
+}

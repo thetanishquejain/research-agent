@@ -53,7 +53,7 @@ async function viaFetch(url) {
 }
 
 const MAX_PDF_BYTES = 20 * 1024 * 1024;
-const MAX_PDF_PAGES = 30; // enough for the useful part of a report; keeps big files fast
+const MAX_PDF_PAGES = 80; // text is chosen per question later (select.js), so read deep; still bounded for speed
 
 async function viaPdf(res, url) {
   const declared = Number(res.headers.get('content-length') ?? 0);
@@ -87,11 +87,11 @@ async function viaPdf(res, url) {
 }
 
 /** Returns {url,title,text}. Throws on failure; callers skip the page. */
-export async function readPage(url) {
+export async function readPage(url, { maxChars = LIMITS.pageStoreChars } = {}) {
   if (isDry()) return mockPage(url);
   checkUrl(url);
   const page = process.env.FIRECRAWL_API_KEY ? await viaFirecrawl(url) : await viaFetch(url);
-  const text = page.text.slice(0, LIMITS.pageChars);
+  const text = page.text.slice(0, maxChars);
   if (text.length < 200) throw new Error('page had almost no readable text');
   return { url, title: page.title || url, text };
 }

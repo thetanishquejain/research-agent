@@ -28,10 +28,10 @@ async function withRetry(run) {
   }
 }
 
-export async function askJson({ system, user, schema, maxTokens = 16000 }) {
+export async function askJson({ system, user, schema, maxTokens = 16000, model }) {
   const res = await withRetry(() =>
     getClient().chat.completions.create({
-      model: routerModel(),
+      model: model || routerModel(), // `model` lets the accuracy eval use a different judge model
       max_tokens: maxTokens,
       messages: [
         { role: 'system', content: system },

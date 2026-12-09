@@ -41,7 +41,11 @@ export async function rankFacts(question, facts) {
 
   const byId = new Map(items.map((i) => [i.id, i]));
   return unique
-    .map((f, id) => ({ ...f, score: byId.get(id)?.score ?? 0, duplicate: byId.get(id)?.duplicate ?? false }))
+    .map((f, id) => {
+      const relevance = byId.get(id)?.score ?? 0;
+      // Reliability nudges the ranking: official +2, news +0.8, vendor/blog -0.8, social -2 (relevance is 0-10).
+      return { ...f, relevance, score: relevance + ((f.reliability ?? 5) - 5) * 0.4, duplicate: byId.get(id)?.duplicate ?? false };
+    })
     .filter((f) => !f.duplicate)
     .sort((a, b) => b.score - a.score)
     .slice(0, LIMITS.keepFacts);

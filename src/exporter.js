@@ -6,7 +6,8 @@ import { Marked } from 'marked';
 import { Document, Packer, Paragraph, TextRun, HeadingLevel } from 'docx';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const REPORTS_DIR = path.join(here, '..', 'reports');
+// Vercel's disk is read-only except /tmp.
+export const REPORTS_DIR = process.env.VERCEL ? '/tmp/reports' : path.join(here, '..', 'reports');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

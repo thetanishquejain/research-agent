@@ -1,0 +1,4 @@
+{
+  "functions": { "api/index.js": { "maxDuration": 300, "includeFiles": "src/**" } },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index.js" }]
+}

@@ -7,7 +7,7 @@ import { mockSearch } from './mocks.js';
 // and the arguments are fixed, so search text never reaches a shell command line.
 function viaCli(query) {
   return new Promise((resolve, reject) => {
-    const child = spawn(`tvly search - --json --max-results ${Number(LIMITS.linksPerQuestion)}`, {
+    const child = spawn(`tvly search - --json --max-results ${Number(LIMITS.searchResults)}`, {
       shell: true, // needed on Windows to run tvly.cmd; the command text is constant
       stdio: ['pipe', 'pipe', 'pipe'],
       timeout: 60000,
@@ -35,7 +35,7 @@ export async function search(query) {
     const res = await fetch('https://api.tavily.com/search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ query, max_results: LIMITS.linksPerQuestion, search_depth: 'basic' }),
+      body: JSON.stringify({ query, max_results: LIMITS.searchResults, search_depth: 'basic' }),
       signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) throw new Error(`Tavily search failed: HTTP ${res.status}`);
@@ -43,7 +43,7 @@ export async function search(query) {
   } else {
     data = await viaCli(query);
   }
-  return (data.results ?? []).slice(0, LIMITS.linksPerQuestion).map((r) => ({
+  return (data.results ?? []).slice(0, LIMITS.searchResults).map((r) => ({
     title: r.title ?? r.url,
     url: r.url,
     snippet: r.content ?? '',

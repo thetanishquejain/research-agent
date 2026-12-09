@@ -5,7 +5,9 @@ import { readPage, mapLimit } from './reader.js';
 import { takeNotes } from './notes.js';
 import { rankFacts } from './ranker.js';
 import { verifyFacts } from './verify.js';
+import { rateSources, pickSources, LABEL } from './sources.js';
 import { writeReport } from './writer.js';
+import { groundReport } from './ground.js';
 import { exportReport } from './exporter.js';
 import { explainError } from './llm.js';
 import { LIMITS, isDry } from './config.js';
@@ -45,6 +47,18 @@ export async function runResearch({ question, depth = 'quick', emit = () => {} }
     });
     if (!perQuestion.length) throw new Error('All searches failed, so there is nothing to read.');
 
+    // 3a'. Rate every candidate source and keep the most reliable few per question
+    const ratings = await rateSources(perQuestion.flatMap((p) => p.hits));
+    perQuestion.forEach((p) => (p.hits = pickSources(p.hits, ratings, LIMITS.linksPerQuestion)));
+    const sourceMix = {};
+    for (const p of perQuestion) {
+      for (const h of p.hits) {
+        const t = ratings.get(h.url)?.type ?? 'other';
+        sourceMix[t] = (sourceMix[t] ?? 0) + 1;
+      }
+    }
+    step(`Chose sources: ${Object.entries(sourceMix).map(([t, n]) => `${n} ${LABEL[t]}`).join(', ')}`);
+
     // 3b. Read pages (each URL once, at most 4 at a time)
     const titles = new Map();
     const urls = [...new Set(perQuestion.flatMap((p) => p.hits.map((h) => h.url)))];
@@ -74,6 +88,11 @@ export async function runResearch({ question, depth = 'quick', emit = () => {} }
       else warn(`Notes failed for "${perQuestion[i].q}": ${explainError(r.reason)}`);
     });
     if (!allFacts.length) throw new Error('No facts were extracted from the pages.');
+    for (const f of allFacts) {
+      const r = ratings.get(f.url);
+      f.sourceType = r?.type ?? 'other';
+      f.reliability = r?.weight ?? 5;
+    }
 
     // 4. Rank
     step(`Ranking ${allFacts.length} facts`);
@@ -93,18 +112,26 @@ export async function runResearch({ question, depth = 'quick', emit = () => {} }
 
     // 5. Write
     step('Writing report…');
-    const { markdown, sources, badCitations, citedCount } = await writeReport({
+    const written = await writeReport({
       question,
       facts,
       titles,
       onToken: (text) => emit({ type: 'token', text }),
     });
+    const { sources, badCitations, citedCount } = written;
     if (badCitations.length) warn(`Report cites numbers with no matching source: ${badCitations.join(', ')}`);
+
+    // 5b. Check every cited sentence against its pages; fix overstated ones, drop unsupported ones
+    step('Checking each cited sentence against its sources…');
+    const grounded = await groundReport({ markdown: written.markdown, sources, pages });
+    const markdown = grounded.markdown;
+    if (grounded.fixed || grounded.dropped) step(`Corrected ${grounded.fixed} sentence(s) and removed ${grounded.dropped} the sources do not support`);
+    if (grounded.failed) warn(`Could not check ${grounded.failed} group(s) of sentences; left them as written`);
 
     // 6. Export
     step('Saving files…');
     const files = await exportReport({ question, markdown });
-    const stats = { subQuestions: subQuestions.length, pagesRead: pages.size, facts: facts.length, factsDropped: dropped.length, sources: sources.length, citedSources: citedCount };
+    const stats = { subQuestions: subQuestions.length, pagesRead: pages.size, facts: facts.length, factsDropped: dropped.length, sentencesFixed: grounded.fixed, sentencesRemoved: grounded.dropped, sourceMix, sources: sources.length, citedSources: citedCount };
     step('Done');
     emit({ type: 'done', files, markdown, stats, warnings });
     return { files, markdown, stats, warnings };

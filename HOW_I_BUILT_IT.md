@@ -109,7 +109,7 @@ Question: "Indian D2C tea market 2026" (quick mode, OpenRouter with `google/gemi
 
 ## PDF support
 
-When a search result is a PDF, `reader.js` downloads it (up to 20 MB), reads the first 30 pages with the `unpdf` package, removes lines that repeat on many pages (running headers and footers), and trims to the usual 8,000 characters. Limitation: for a long report that budget is often mostly the table of contents. With a Firecrawl key, Firecrawl reads PDFs itself instead. Scanned PDFs (pictures of pages) have no text and are skipped with a warning.
+When a search result is a PDF, `reader.js` downloads it (up to 20 MB), reads the first 30 pages with the `unpdf` package, removes lines that repeat on many pages (running headers and footers), and keeps up to 80 pages. The most relevant part is then chosen per question (see "Choosing the relevant part" below), so a long report is no longer cut to its table of contents. With a Firecrawl key, Firecrawl reads PDFs itself instead. Scanned PDFs (pictures of pages) have no text and are skipped with a warning.
 
 ## Notes on spec choices
 
@@ -123,8 +123,43 @@ When a search result is a PDF, `reader.js` downloads it (up to 20 MB), reads the
 
 - **Exa** as a second search source (better for research papers and company pages).
 - **Local PDFs and folders** as extra sources (read text from files you point at). Web PDFs already work (see below).
-- Smarter PDF reading: pick the most relevant pages instead of the first ones (see PDF note).
 - **MCP**: expose the agent as an MCP tool so Claude Desktop or Claude Code can call "research this" directly.
 - A second pass: ask Claude "what is still missing?" and run another round of search.
-- Verify the finished report sentence by sentence (today only the facts going in are verified).
-- Read more of each page (a smarter way to choose the part of a long page or PDF) instead of the first 8,000 characters.
+- A judge from a different model family for the accuracy eval (today the judge is a Google model, the same vendor as the writer).
+- Spending caps / per-visitor rate limits for the public deployment.
+
+## Choosing the relevant part (`src/select.js`)
+
+Pages are stored in full (up to 120,000 characters). For each sub-question the page is cut into ~1,200-character chunks, the chunks are ranked against the question with a BM25-style score (chunks that contain figures get a small boost), and the best ones fill the 8,000-character budget, kept in their original order. No AI call is used. Fact verification uses the same selection with a 14,000-character budget.
+
+## Preferring reliable sources (`src/sources.js`)
+
+Every search result is classified as official, academic, news, trade, vendor, blog or social. Well-known hosts are classified by rules; unknown hosts go to one batched AI call that fails open to "other". Weights: official 10, academic 9, news 7, trade 6, other 5, vendor 3, blog 3, social 0. Per question, the most reliable pages are read first (ties keep search order) and social posts are dropped unless fewer than three other sources exist. Facts carry their source type; the ranker adds `(reliability - 5) * 0.4` to a fact's relevance; the writer is told to weight official and academic sources above news and to describe vendor/blog/social-only figures as estimates. The Sources list shows each source's type.
+
+## Checking every sentence (`src/ground.js`)
+
+After the report is written, each cited sentence is checked against the pages it cites. Sentences that are only partly supported are rewritten to say exactly what the page says; unsupported sentences are removed. If a check call fails, the sentences are left as written.
+
+## Measuring accuracy (`eval/`)
+
+`node --env-file=.env eval/run.js <label>` runs six fixed questions, then a judge model re-fetches each cited page (up to 120,000 characters) and rates every cited sentence as supported, partial or unsupported. **Strict** counts only fully supported sentences; **lenient** also counts partial ones. It writes `eval/results/<label>.json` and a 12-sentence spot-check sheet to verify by hand.
+
+| Run | Strict | Lenient | Sentences judged |
+|---|---|---|---|
+| Baseline (before selection and ranking) | 80.7% | 97.9% | 140 |
+| After selection + source ranking | 65.6% | 97.7% | 128 |
+| After the sentence check (`grounded`) | 85.8% | 98.6% | 148 |
+
+What went wrong in the middle run: most "partial" verdicts were the writer overstating a fact (dropping "projected" or "preparing", or adding a connecting claim the page does not make). The writer prompt now forbids that and the sentence check cleans up what remains.
+
+Honest limits: six questions and about 150 sentences, so a few points are noise; each run searches fresh pages; the judge is a Google model (the same vendor as the writer, so scores may run high); 12 to 21 sentences per run could not be re-checked and are excluded.
+
+## Deploying to Vercel
+
+`api/index.js` re-exports the Express app and `vercel.json` routes `/api/*` to it with a 300-second limit. Differences from running locally:
+
+- The page uses `POST /api/research/stream`, which sends progress in the response itself (serverless instances do not share memory, so a separate event stream would not find the run). The final event carries the markdown, HTML and the .docx as base64, and the browser builds the downloads.
+- Reports are written to `/tmp` (the only writable folder).
+- At most three research runs at once per instance, so a burst of visitors cannot start unlimited runs.
+- Set these in Vercel yourself (never in the repo): one LLM key (`OPENROUTER_API_KEY`, `GEMINI_API_KEY` or `ANTHROPIC_API_KEY`) and `TAVILY_API_KEY` (the `tvly login` fallback only works on your own machine). Optional: `ACCESS_CODE` (visitors must enter it), `LOCK_UNTIL_CODE=1` (refuse real runs on Vercel until an access code is set).
+- Anyone with the link can use your API credits unless you set an access code, so set a spending limit with your providers.

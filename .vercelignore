@@ -1,0 +1,7 @@
+.env
+.env.*
+reports
+eval
+tests
+node_modules
+*.log

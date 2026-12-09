@@ -1,0 +1,8 @@
+[
+  { "id": "tea", "question": "Indian D2C tea market 2026", "depth": "quick" },
+  { "id": "batteries", "question": "How do solid-state batteries compare with lithium-ion batteries in 2026?", "depth": "quick" },
+  { "id": "upi", "question": "India UPI digital payments volume and growth", "depth": "quick" },
+  { "id": "chips", "question": "Global semiconductor market size and forecast for 2026", "depth": "quick" },
+  { "id": "fasting", "question": "What does recent research say about the health effects of intermittent fasting?", "depth": "quick" },
+  { "id": "euai", "question": "EU AI Act implementation timeline and main obligations", "depth": "quick" }
+]

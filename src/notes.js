@@ -1,7 +1,8 @@
 // Box 3c: pull out facts that answer one small question; every fact keeps its URL.
 import { z } from 'zod';
 import { askJson } from './llm.js';
-import { isDry } from './config.js';
+import { isDry, LIMITS } from './config.js';
+import { selectRelevant } from './select.js';
 import { mockNotes } from './mocks.js';
 
 const Notes = z.object({ facts: z.array(z.object({ fact: z.string(), url: z.string() })) });
@@ -19,7 +20,9 @@ export async function takeNotes(question, pages) {
           'Do not invent anything not stated in the page. Return JSON only.',
         user:
           `Question: ${question}\n\n` +
-          pages.map((p) => `<page url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${p.text}\n</page>`).join('\n\n'),
+          pages
+            .map((p) => `<page url="${p.url}" title="${p.title.replace(/"/g, "'")}">\n${selectRelevant(p.text, question, LIMITS.pageChars)}\n</page>`)
+            .join('\n\n'),
         schema: Notes,
         effort: 'low',
       });

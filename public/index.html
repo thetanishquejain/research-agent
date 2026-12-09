@@ -3,105 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Research Agent</title>
 <style>
-  :root { --fg:#1f2430; --muted:#6b7280; --line:#e3e6ec; --accent:#2f5bea; --bg:#f7f8fa; }
-  * { box-sizing: border-box; }
-  body { margin:0; font:16px/1.6 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
-  main { max-width:820px; margin:0 auto; padding:2rem 1rem 4rem; }
-  h1 { margin:0 0 .25rem; font-size:1.6rem; }
-  .sub { color:var(--muted); margin:0 0 1.5rem; }
-  #dry { display:none; background:#fff4d6; border:1px solid #f0d48a; padding:.5rem .75rem; border-radius:8px; margin-bottom:1rem; font-size:.9rem; }
-  form { display:flex; flex-wrap:wrap; gap:.5rem; }
-  textarea { flex:1 1 100%; min-height:5rem; padding:.7rem; font:inherit; border:1px solid var(--line); border-radius:8px; resize:vertical; }
-  select, button { font:inherit; padding:.55rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; }
-  button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
-  button:disabled { opacity:.55; cursor:progress; }
-  :focus-visible { outline:3px solid #9db4ff; outline-offset:2px; }
-  #progress { list-style:none; padding:0; margin:1.5rem 0; font-size:.95rem; color:var(--muted); }
-  #progress li { padding:.15rem 0; white-space:pre-wrap; }
-  #progress li.warn { color:#9a5b00; }
-  #progress li.err { color:#b42318; font-weight:600; }
-  #downloads { display:none; gap:.75rem; margin:1rem 0; }
-  #downloads a { padding:.35rem .8rem; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--accent); text-decoration:none; }
-  #report { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem 1.5rem; display:none; }
-  #report blockquote { border-left:4px solid var(--line); margin:0; padding:.1rem 1rem; color:var(--muted); }
+  :root {
+    --bg:#f6f7fb; --card:#ffffff; --fg:#161a23; --muted:#667085; --line:#e4e7ee;
+    --accent:#5b5bf0; --accent2:#8b5cf6; --accent-soft:#eef0ff; --ok:#12a150; --warn:#b45309; --err:#d92d20;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 12px 32px -12px rgba(16,24,40,.12);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0d0f16; --card:#151824; --fg:#eceef6; --muted:#98a1b8; --line:#262b3b;
+      --accent:#7c7cff; --accent2:#a78bfa; --accent-soft:#1d2036; --ok:#3ddc84; --warn:#f5b042; --err:#ff7a70;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; font:16px/1.65 var(--font); color:var(--fg); background:var(--bg);
+    background-image:radial-gradient(900px 380px at 50% -120px, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+    background-repeat:no-repeat; min-height:100vh;
+  }
+  main { max-width:860px; margin:0 auto; padding:3.5rem 1.25rem 5rem; }
+
+  header { text-align:center; margin-bottom:2rem; }
+  .logo { display:inline-grid; place-items:center; width:46px; height:46px; border-radius:14px; color:#fff; font-size:1.35rem;
+          background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 8px 24px -8px var(--accent); }
+  h1 { margin:.9rem 0 .35rem; font-size:clamp(1.8rem,4vw,2.4rem); letter-spacing:-.02em; line-height:1.15; }
+  .sub { margin:0; color:var(--muted); }
+  #dry { display:none; margin:0 auto 1.25rem; max-width:620px; padding:.55rem .9rem; border-radius:12px; font-size:.9rem;
+         background:color-mix(in srgb, var(--warn) 14%, var(--card)); border:1px solid color-mix(in srgb, var(--warn) 40%, var(--line)); }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); }
+  form.card { padding:1rem; }
+  textarea {
+    width:100%; min-height:5.5rem; padding:.85rem 1rem; font:inherit; color:inherit; background:transparent;
+    border:0; resize:vertical; outline:none;
+  }
+  textarea::placeholder { color:var(--muted); opacity:.8; }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; padding:.7rem .25rem .1rem; border-top:1px solid var(--line); }
+  .seg { display:inline-flex; padding:3px; border-radius:999px; background:var(--accent-soft); position:relative; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg label { padding:.38rem .95rem; border-radius:999px; font-size:.88rem; color:var(--muted); cursor:pointer; transition:.15s; user-select:none; }
+  .seg input:checked + label { background:var(--card); color:var(--fg); box-shadow:0 1px 3px rgba(16,24,40,.18); font-weight:600; }
+  .seg input:focus-visible + label { outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset:1px; }
+  #code { font:inherit; font-size:.9rem; color:inherit; background:var(--accent-soft); border:1px solid var(--line); border-radius:999px; padding:.5rem 1rem; width:10rem; }
+  button.primary {
+    font:inherit; font-weight:600; color:#fff; border:0; cursor:pointer; padding:.6rem 1.4rem; border-radius:999px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); box-shadow:0 8px 20px -8px var(--accent); transition:transform .12s, opacity .12s;
+  }
+  button.primary:hover:not(:disabled) { transform:translateY(-1px); }
+  button.primary:disabled { opacity:.6; cursor:progress; }
+  :focus-visible { outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset:2px; }
+
+  .examples { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin:1rem 0 0; }
+  .examples button { font:inherit; font-size:.85rem; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.3rem .8rem; cursor:pointer; }
+  .examples button:hover { color:var(--fg); border-color:var(--accent); }
+
+  #run { display:none; margin-top:1.5rem; padding:1.1rem 1.25rem; }
+  .stages { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .9rem; padding:0; list-style:none; }
+  .stages li { font-size:.8rem; padding:.22rem .7rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .stages li.active { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); animation:pulse 1.4s ease-in-out infinite; }
+  .stages li.done { color:var(--ok); border-color:color-mix(in srgb, var(--ok) 45%, var(--line)); }
+  .stages li.done::before { content:"✓ "; }
+  @keyframes pulse { 50% { opacity:.55; } }
+  @media (prefers-reduced-motion: reduce) { .stages li.active { animation:none; } button.primary { transition:none; } }
+  #progress { list-style:none; padding:0; margin:0; max-height:13rem; overflow:auto; font:.86rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--muted); }
+  #progress li { padding:.08rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  #progress li.warn { color:var(--warn); }
+  #progress li.err { color:var(--err); font-weight:600; }
+
+  #downloads { display:none; flex-wrap:wrap; gap:.6rem; margin:1.5rem 0 .75rem; }
+  #downloads a, #downloads button { font:inherit; font-size:.88rem; padding:.42rem .95rem; border-radius:999px; border:1px solid var(--line);
+    background:var(--card); color:var(--fg); text-decoration:none; cursor:pointer; }
+  #downloads a:hover, #downloads button:hover { border-color:var(--accent); color:var(--accent); }
+
+  #report { display:none; padding:2rem clamp(1.1rem,4vw,2.6rem); }
+  #report h1 { font-size:1.7rem; margin:.1rem 0 1rem; text-align:left; }
+  #report h2 { font-size:1.2rem; margin:2rem 0 .6rem; padding-top:1.2rem; border-top:1px solid var(--line); letter-spacing:-.01em; }
+  #report h3 { margin:1.4rem 0 .4rem; }
+  #report a { color:var(--accent); text-underline-offset:3px; }
+  #report ul, #report ol { padding-left:1.3rem; }
+  #report blockquote { border-left:3px solid var(--accent); margin:1rem 0; padding:.2rem 1rem; color:var(--muted); background:var(--accent-soft); border-radius:0 10px 10px 0; }
+  #report table { border-collapse:collapse; width:100%; font-size:.92rem; display:block; overflow-x:auto; }
+  #report th, #report td { border:1px solid var(--line); padding:.45rem .7rem; text-align:left; }
+  #report th { background:var(--accent-soft); }
+  #report code { background:var(--accent-soft); padding:.1rem .35rem; border-radius:6px; font-size:.9em; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:2.5rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Research Agent</h1>
-  <p class="sub">Ask a question; get a sourced report.</p>
+  <header>
+    <div class="logo" aria-hidden="true">✦</div>
+    <h1>Research Agent</h1>
+    <p class="sub">Ask a question. Get a sourced, fact-checked report.</p>
+  </header>
   <div id="dry">DRY RUN mode: all data is fake. Nothing is sent to any outside service.</div>
 
-  <form id="form">
-    <label for="q" class="sr" style="position:absolute;left:-9999px">Question</label>
-    <textarea id="q" placeholder="e.g. Indian D2C tea market 2026" required minlength="3" maxlength="500"></textarea>
-    <label for="depth" style="align-self:center">Depth</label>
-    <select id="depth">
-      <option value="quick">Quick (3 questions)</option>
-      <option value="deep">Deep (5 questions)</option>
-    </select>
-    <button id="go" type="submit">Research</button>
+  <form id="form" class="card">
+    <label for="q" style="position:absolute;left:-9999px">Question</label>
+    <textarea id="q" placeholder="What do you want to research?  e.g. Indian D2C tea market 2026" required minlength="3" maxlength="500"></textarea>
+    <div class="bar">
+      <div class="seg" role="radiogroup" aria-label="Depth">
+        <input type="radio" name="depth" id="d-quick" value="quick" checked><label for="d-quick">Quick · 3 questions</label>
+        <input type="radio" name="depth" id="d-deep" value="deep"><label for="d-deep">Deep · 5 questions</label>
+      </div>
+      <input id="code" type="password" placeholder="Access code" autocomplete="off" aria-label="Access code" style="display:none">
+      <button id="go" class="primary" type="submit">Research →</button>
+    </div>
   </form>
+  <div class="examples" id="examples">
+    <button type="button">Indian D2C tea market 2026</button>
+    <button type="button">EU AI Act main obligations</button>
+    <button type="button">Solid-state vs lithium-ion batteries</button>
+  </div>
 
-  <ul id="progress" aria-live="polite"></ul>
+  <section id="run" class="card" aria-live="polite">
+    <ol class="stages" id="stages"></ol>
+    <ul id="progress"></ul>
+  </section>
+
   <div id="downloads"></div>
-  <article id="report"></article>
+  <article id="report" class="card"></article>
+  <footer>Every claim is checked against the page it cites.</footer>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
-const form = $('form'), go = $('go'), list = $('progress'), report = $('report'), downloads = $('downloads');
+const form = $('form'), go = $('go'), list = $('progress'), report = $('report'), downloads = $('downloads'), run = $('run'), stagesEl = $('stages');
 
-fetch('/api/config').then((r) => r.json()).then((c) => { if (c.dry) $('dry').style.display = 'block'; });
+fetch('/api/config').then((r) => r.json()).then((c) => {
+  if (c.dry) $('dry').style.display = 'block';
+  if (c.needsCode) { $('code').style.display = 'block'; $('code').value = sessionStorage.getItem('code') || ''; }
+  if (c.locked) addLockedNotice();
+});
+function addLockedNotice() {
+  run.style.display = 'block'; resetStages();
+  addLine('This deployment is locked until the owner sets ACCESS_CODE and API keys in Vercel.', 'warn');
+}
+
+document.querySelectorAll('#examples button').forEach((b) => b.addEventListener('click', () => { $('q').value = b.textContent; $('q').focus(); }));
+
+// Progress messages from the server map onto these stages by their opening words.
+const STAGES = [['Plan', /^(Planning|Plan ready)/], ['Search', /^(Searching|Chose sources)/], ['Read', /^(Reading|Read \d|Skipped)/],
+  ['Notes', /^(Taking notes|Ranking|Kept)/], ['Verify', /^(Verifying|Dropped)/], ['Write', /^Writing/], ['Check', /^(Checking|Corrected)/], ['Save', /^(Saving|Done)/]];
+function resetStages() {
+  stagesEl.innerHTML = '';
+  STAGES.forEach(([name]) => { const li = document.createElement('li'); li.textContent = name; stagesEl.appendChild(li); });
+}
+function advance(message) {
+  const i = STAGES.findIndex(([, re]) => re.test(message));
+  if (i < 0) return;
+  [...stagesEl.children].forEach((li, j) => { li.className = j < i ? 'done' : j === i ? 'active' : ''; });
+}
+function finishStages() { [...stagesEl.children].forEach((li) => { li.className = 'done'; }); }
 
 function addLine(text, cls) {
   const li = document.createElement('li');
   li.textContent = text; // textContent: never trust text that may come from web pages
   if (cls) li.className = cls;
   list.appendChild(li);
+  list.scrollTop = list.scrollHeight;
 }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  go.disabled = true;
+  go.disabled = true; go.textContent = 'Researching…';
   list.innerHTML = ''; report.style.display = 'none'; downloads.style.display = 'none'; downloads.innerHTML = '';
+  resetStages(); run.style.display = 'block';
   addLine('Starting…');
   try {
-    const res = await fetch('/api/research', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: $('q').value, depth: $('depth').value }),
+    sessionStorage.setItem('code', $('code').value);
+    const res = await fetch('/api/research/stream', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-access-code': $('code').value },
+      body: JSON.stringify({ question: $('q').value, depth: form.depth.value }),
     });
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || 'Request failed');
-    listen(body.id);
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Request failed');
+    // The server streams "data: {json}" events in the response body; read them as they arrive.
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = '', ended = false;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n\n')) >= 0) {
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        if (chunk.startsWith('data: ')) ended = handle(JSON.parse(chunk.slice(6))) || ended;
+      }
+    }
+    if (!ended) addLine('The connection closed before the report was finished. Try again, or use Quick depth.', 'err');
   } catch (err) {
-    addLine(err.message, 'err'); go.disabled = false;
+    addLine(err.message, 'err');
   }
+  idle();
 });
 
-function listen(id) {
-  const es = new EventSource(`/api/research/${id}/events`);
-  es.onmessage = (m) => {
-    const ev = JSON.parse(m.data);
-    if (ev.type === 'step') addLine(ev.message, ev.message.startsWith('⚠') ? 'warn' : '');
-    if (ev.type === 'error') { addLine('Error: ' + ev.message, 'err'); finish(es); }
-    if (ev.type === 'done') {
-      report.innerHTML = ev.html; // server-sanitized HTML (raw HTML escaped, http(s) links only)
-      report.style.display = 'block';
-      for (const [label, key] of [['.md', 'md'], ['.html', 'html'], ['.docx', 'docx']]) {
-        const a = document.createElement('a');
-        a.href = '/reports/' + encodeURIComponent(ev.files[key]); a.textContent = 'Download ' + label; a.download = ev.files[key];
-        downloads.appendChild(a);
-      }
-      downloads.style.display = 'flex';
-      finish(es);
-    }
-  };
-  es.onerror = () => { if (es.readyState === EventSource.CLOSED) return; finish(es); };
+function download(name, type, data) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.textContent = 'Download ' + name.slice(name.lastIndexOf('.'));
+  downloads.appendChild(a);
 }
-function finish(es) { es.close(); go.disabled = false; }
+const fromBase64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+// Returns true once the run has finished (done or error).
+function handle(ev) {
+  if (ev.type === 'step') { addLine(ev.message, ev.message.startsWith('⚠') ? 'warn' : ''); advance(ev.message); return false; }
+  if (ev.type === 'error') { addLine('Error: ' + ev.message, 'err'); return true; }
+  if (ev.type !== 'done') return false;
+  finishStages();
+  report.innerHTML = ev.html; // server-sanitized HTML (raw HTML escaped, http(s) links only)
+  report.style.display = 'block';
+  download(ev.files.md, 'text/markdown', ev.markdown);
+  download(ev.files.html, 'text/html', `<!doctype html><meta charset="utf-8"><body>${ev.html}`);
+  if (ev.docxBase64) download(ev.files.docx, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', fromBase64(ev.docxBase64));
+  const copy = document.createElement('button');
+  copy.type = 'button'; copy.textContent = 'Copy report';
+  copy.onclick = async () => { await navigator.clipboard.writeText(ev.markdown ?? report.innerText); copy.textContent = 'Copied ✓'; setTimeout(() => (copy.textContent = 'Copy report'), 1600); };
+  downloads.appendChild(copy);
+  downloads.style.display = 'flex';
+  report.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
+}
+function idle() { go.disabled = false; go.textContent = 'Research →'; }
 </script>
 </body>
 </html>
